@@ -19,11 +19,17 @@
 
     <meta property="og:title" content="Pranamya Sanghvi — Data Science, AI/ML &amp; Systems">
     <meta property="og:description" content="B.Tech ICT at DA-IICT. Forecasting pipelines, concurrent C servers, PostgreSQL internals and tested backends.">
-    <meta property="og:image" content="images/og-image.png">
+    <meta property="og:image" content="https://pranamya-sanghvi-portfolio.vercel.app/images/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1376">
+    <meta property="og:image:height" content="768">
+    <meta property="og:image:alt" content="Pranamya Sanghvi — Data Science, AI/ML &amp; Systems portfolio">
     <meta property="og:url" content="https://pranamya-sanghvi-portfolio.vercel.app/">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="images/og-image.png">
+    <meta name="twitter:title" content="Pranamya Sanghvi — Data Science, AI/ML &amp; Systems">
+    <meta name="twitter:description" content="B.Tech ICT at DA-IICT. Forecasting pipelines, concurrent C servers, PostgreSQL internals and tested backends.">
+    <meta name="twitter:image" content="https://pranamya-sanghvi-portfolio.vercel.app/images/og-image.jpg">
 
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Person","name":"Pranamya Sanghvi","jobTitle":"B.Tech ICT Student","url":"https://pranamya-sanghvi-portfolio.vercel.app/","knowsAbout":["Data Science","Machine Learning","PostgreSQL","Concurrent Systems","C","Java","Spring Boot"],"alumniOf":{"@type":"CollegeOrUniversity","name":"Dhirubhai Ambani University (DA-IICT)","address":{"@type":"PostalAddress","addressLocality":"Gandhinagar","addressCountry":"IN"}},"sameAs":["https://github.com/Elite407","https://linkedin.com/in/pranamya-sanghvi/","https://codeforces.com/profile/LogicsLord","https://leetcode.com/u/LogicsLord/"]}
@@ -32,28 +38,10 @@
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Shippori+Mincho+B1:wght@600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-<!-- ============ INTRO LOADER (decorative) ============ -->
-<div class="loader" id="loader">
-    <div class="loader-ring"></div>
-    <div class="loader-ring r2"></div>
-    <div class="loader-hands">
-        <span class="mono">// initialising</span>
-    </div>
-    <div class="loader-text">
-        <div class="loader-kanji">演算</div>
-        <div class="loader-sub">Pranamya Sanghvi</div>
-        <div class="loader-name">Data Science · Systems</div>
-    </div>
-    <button class="loader-skip mono" id="loaderSkip">skip ↵</button>
-</div>
-
-<!-- Transition flash overlay -->
-<div class="black-flash" id="blackFlash"></div>
 
 <!-- Cursor -->
 <div class="cursor-dot" id="cursorDot"></div>
@@ -64,8 +52,8 @@
 
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
-    <a href="#top" class="nav-logo" id="logo" title="Replay intro">
-        <span class="logo-kanji">算</span>
+    <a href="#top" class="nav-logo" id="logo" aria-label="Pranamya Sanghvi, back to top">
+        <span class="logo-mark" aria-hidden="true">PS</span>
         <span class="logo-text">P<span class="red">.</span>SANGHVI</span>
     </a>
     <nav class="nav-links" id="navLinks">
@@ -139,15 +127,15 @@
         <div class="hero-stats reveal">
             <div class="stat">
                 <div class="stat-val stat-text">7.7s → 118ms</div>
-                <div class="stat-lbl">catalog p95 · 65× under k6 load</div>
+                <div class="stat-lbl">catalog response time, 65× faster · MySlate</div>
             </div>
             <div class="stat">
                 <div class="stat-val" data-count="5.42" data-dec="2" data-suffix="%">5.42%</div>
-                <div class="stat-lbl">MAPE · bottom-up LightGBM (−49% vs SARIMA)</div>
+                <div class="stat-lbl">forecast error on 3.4M sales rows · 49% below baseline</div>
             </div>
             <div class="stat">
-                <div class="stat-val" data-count="26.8" data-dec="1" data-suffix="×">26.8×</div>
-                <div class="stat-lbl">session-resume vs stateless at 2% faults</div>
+                <div class="stat-val" data-count="566">566</div>
+                <div class="stat-lbl">backend tests · 94% code coverage</div>
             </div>
             <div class="stat">
                 <div class="stat-val" data-count="8.42" data-dec="2">8.42</div>
@@ -164,8 +152,8 @@
 <!-- marquee band -->
 <div class="band" aria-hidden="true">
     <div class="band-track">
-        <span>演算</span><span>PYTHON</span><span>設計</span><span>PYTORCH</span><span>実装</span><span>POSTGRESQL</span><span>計測</span><span>LIGHTGBM</span><span>並行処理</span><span>C · PTHREADS</span><span>検証</span><span>RAG · GENAI</span>
-        <span>演算</span><span>PYTHON</span><span>設計</span><span>PYTORCH</span><span>実装</span><span>POSTGRESQL</span><span>計測</span><span>LIGHTGBM</span><span>並行処理</span><span>C · PTHREADS</span><span>検証</span><span>RAG · GENAI</span>
+        <span>PYTHON</span><span>PYTORCH</span><span>POSTGRESQL</span><span>LIGHTGBM</span><span>SPRING BOOT</span><span>C · PTHREADS</span><span>SQL</span><span>RAG · GENAI</span>
+        <span>PYTHON</span><span>PYTORCH</span><span>POSTGRESQL</span><span>LIGHTGBM</span><span>SPRING BOOT</span><span>C · PTHREADS</span><span>SQL</span><span>RAG · GENAI</span>
     </div>
 </div>
 
@@ -174,7 +162,6 @@
     <div class="sec-head reveal">
         <span class="sec-num mono">01 / About</span>
         <h2 class="sec-title">The Builder.</h2>
-        <span class="sec-kanji kanji-deco" aria-hidden="true">経歴</span>
     </div>
 
     <div class="profile-grid">
@@ -182,7 +169,6 @@
             <div class="id-glare"></div>
             <div class="id-top">
                 <span class="mono">DA-IICT · ICT + COMPUTATIONAL SCIENCE</span>
-                <span class="id-stamp" aria-hidden="true">印</span>
             </div>
             <div class="id-avatar">
                 <span>PS</span>
@@ -217,7 +203,7 @@
             <h3 class="sub-title mono reveal">// Education</h3>
             <div class="edu-list">
                 <div class="edu reveal">
-                    <div class="edu-kanji" aria-hidden="true">壱</div>
+                    <div class="edu-num" aria-hidden="true">01</div>
                     <div>
                         <div class="edu-name">Dhirubhai Ambani University (DA-IICT)</div>
                         <div class="edu-meta">B.Tech ICT · Minor in Computational Science · <b>CPI 8.42</b></div>
@@ -225,7 +211,7 @@
                     </div>
                 </div>
                 <div class="edu reveal">
-                    <div class="edu-kanji" aria-hidden="true">弐</div>
+                    <div class="edu-num" aria-hidden="true">02</div>
                     <div>
                         <div class="edu-name">Cosmos Castle International School</div>
                         <div class="edu-meta">12th CBSE · <b>95.5%</b></div>
@@ -233,7 +219,7 @@
                     </div>
                 </div>
                 <div class="edu reveal">
-                    <div class="edu-kanji" aria-hidden="true">参</div>
+                    <div class="edu-num" aria-hidden="true">03</div>
                     <div>
                         <div class="edu-name">Ahmedabad Public School International</div>
                         <div class="edu-meta">10th CBSE · <b>98%</b></div>
@@ -250,7 +236,6 @@
     <div class="sec-head reveal">
         <span class="sec-num mono">02 / Skills</span>
         <h2 class="sec-title">Technical Arsenal.</h2>
-        <span class="sec-kanji kanji-deco" aria-hidden="true">技術</span>
     </div>
     <p class="sec-intro reveal">The technologies, frameworks, and technical foundations I use across systems, data, and machine learning.</p>
 
@@ -262,7 +247,6 @@
     <div class="sec-head reveal">
         <span class="sec-num mono">03 / Selected Work</span>
         <h2 class="sec-title">Case Studies.</h2>
-        <span class="sec-kanji kanji-deco" aria-hidden="true">作品</span>
     </div>
     <p class="sec-intro reveal">Six projects across ML, databases and systems. Open one for the full write-up — context, what I built, and what the numbers do and don't prove.</p>
 
@@ -293,7 +277,6 @@
     <div class="sec-head reveal">
         <span class="sec-num mono">04 / Experience</span>
         <h2 class="sec-title">Experience &amp; Leadership.</h2>
-        <span class="sec-kanji kanji-deco" aria-hidden="true">経験</span>
     </div>
 
     <div class="mission-list">
@@ -346,7 +329,6 @@
     <div class="sec-head reveal">
         <span class="sec-num mono">05 / Results</span>
         <h2 class="sec-title">Milestones.</h2>
-        <span class="sec-kanji kanji-deco" aria-hidden="true">成果</span>
     </div>
     <p class="sec-intro reveal">Competitive programming and exam results. The Codeforces rating is fetched live from their API.</p>
 
@@ -355,49 +337,41 @@
             <div class="rank-top"><span class="rank-tier">Codeforces</span><span class="live mono" id="cfLive">● cached</span></div>
             <div class="rank-val"><span id="cfRating">1376</span></div>
             <div class="rank-sub">max rating · <span id="cfRank">LogicsLord</span></div>
-            <span class="rank-kanji" aria-hidden="true">壱</span>
         </a>
         <a class="rank-card reveal" href="https://leetcode.com/u/LogicsLord/" target="_blank" rel="noopener">
             <div class="rank-top"><span class="rank-tier">LeetCode</span></div>
             <div class="rank-val" data-count="1719">1,719</div>
             <div class="rank-sub">max contest rating</div>
-            <span class="rank-kanji" aria-hidden="true">弐</span>
         </a>
         <div class="rank-card reveal">
             <div class="rank-top"><span class="rank-tier">JEE Mains 2024</span></div>
             <div class="rank-val" data-count="99.80" data-dec="2" data-suffix="%">99.80%</div>
             <div class="rank-sub">percentile · AIR 3283</div>
-            <span class="rank-kanji" aria-hidden="true">参</span>
         </div>
         <div class="rank-card reveal">
             <div class="rank-top"><span class="rank-tier">JEE Advanced 2024</span></div>
             <div class="rank-val"><span class="small">AIR</span> <span data-count="5878">5,878</span></div>
             <div class="rank-sub">all-India rank</div>
-            <span class="rank-kanji" aria-hidden="true">肆</span>
         </div>
         <a class="rank-card reveal" href="https://drive.google.com/file/d/1qayCf0h9oPY11aAWRVLm5PR8qCZGd3ld/view?usp=sharing" target="_blank" rel="noopener">
             <div class="rank-top"><span class="rank-tier">NSEP 2022</span><span class="mono dim">cert ↗</span></div>
             <div class="rank-val"><span class="small">Top</span> 1%</div>
             <div class="rank-sub">national, physics olympiad</div>
-            <span class="rank-kanji" aria-hidden="true">伍</span>
         </a>
         <a class="rank-card reveal" href="https://drive.google.com/file/d/1rxQDm0Tudib3uI-H10TfTX-2wkTZ9OZy/view?usp=sharing" target="_blank" rel="noopener">
             <div class="rank-top"><span class="rank-tier">NSEA 2022</span><span class="mono dim">cert ↗</span></div>
             <div class="rank-val"><span data-count="250">250</span><span class="small"> / 13,201</span></div>
             <div class="rank-sub">national rank, astronomy</div>
-            <span class="rank-kanji" aria-hidden="true">陸</span>
         </a>
         <div class="rank-card reveal">
             <div class="rank-top"><span class="rank-tier">INAO 2023</span></div>
             <div class="rank-val small-val">National Stage</div>
             <div class="rank-sub">qualified · astronomy olympiad</div>
-            <span class="rank-kanji" aria-hidden="true">漆</span>
         </div>
         <a class="rank-card wide reveal" href="https://takeuforward.org/profile/LogicsLord" target="_blank" rel="noopener">
             <div class="rank-top"><span class="rank-tier">TakeUForward</span><span class="mono dim">profile ↗</span></div>
             <div class="rank-val small-val">LogicsLord</div>
             <div class="rank-sub">DSA training log</div>
-            <span class="rank-kanji" aria-hidden="true">捌</span>
         </a>
     </div>
 </section>
@@ -407,7 +381,6 @@
     <div class="sec-head reveal">
         <span class="sec-num mono">06 / Contact</span>
         <h2 class="sec-title">Let's talk.</h2>
-        <span class="sec-kanji kanji-deco" aria-hidden="true">連絡</span>
     </div>
 
     <div class="vow-grid">

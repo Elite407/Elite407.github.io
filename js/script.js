@@ -1,5 +1,5 @@
 /* =========================================================
-   DOMAIN EXPANSION: INFINITE COMPUTATION — interactions
+   Portfolio — interactions
    ========================================================= */
 (() => {
     'use strict';
@@ -13,22 +13,22 @@
     /* ---------------- DATA ---------------- */
     const TECHNIQUES = [
         {
-            jp: '言語', kanji: '語', color: 'var(--azure)',
+            color: 'var(--azure)',
             title: 'Languages',
             chips: ['Python', 'SQL', 'Java', 'C++', 'C', 'MATLAB', 'Bash / Shell'],
         },
         {
-            jp: 'データ分析', kanji: '析', color: 'var(--wind)',
+            color: 'var(--wind)',
             title: 'Data Science',
             chips: ['Pandas', 'NumPy', 'Scikit-learn', 'Matplotlib', 'Seaborn', 'SciPy', 'SHAP', 'Statsmodels', 'Jupyter'],
         },
         {
-            jp: '機械学習', kanji: '学', color: 'var(--flame)',
+            color: 'var(--flame)',
             title: 'AI / ML',
             chips: ['PyTorch', 'LightGBM', 'TensorFlow', 'Keras', 'RAG Architecture', 'GenAI & LLMs', 'Function Calling'],
         },
         {
-            jp: '開発環境', kanji: '具', color: 'var(--gold)',
+            color: 'var(--gold)',
             title: 'Backend & Systems',
             groups: [
                 { name: 'Architecture & Storage', chips: ['Spring Boot', 'Hibernate · JPQL', 'Caffeine Cache', 'PostgreSQL', 'POSIX Threads', 'POSIX Sockets', 'REST APIs', 'JWT · OAuth2'] },
@@ -36,12 +36,12 @@
             ]
         },
         {
-            jp: '履修', kanji: '修', color: 'var(--moon)',
+            color: 'var(--moon)',
             title: 'Coursework',
             chips: ['Design & Analysis of Algorithms', 'Database Management Systems', 'Operating Systems', 'Object Oriented Programming', 'Linear Algebra', 'Probability & Statistics'],
         },
         {
-            jp: '問題解決', kanji: '競', color: 'var(--crimson)',
+            color: 'var(--crimson)',
             title: 'Problem Solving',
             chips: ['Codeforces (1376)', 'LeetCode (1719)', 'Data Structures & Algorithms', 'Dynamic Programming', 'Graph Algorithms', 'Greedy Approaches'],
         },
@@ -49,8 +49,17 @@
 
     const DOMAINS = [
         {
-            kanji: '白紙学府', color: 'var(--wind)',
+            color: 'var(--wind)',
             title: 'MySlate', real: 'Full-stack e-learning platform · Java 21 · Spring Boot · React · PostgreSQL',
+            slug: 'myslate',
+            summary: ["Under k6 load, the course catalog took 6–13 s to respond.", "Traced it to a 5N+1 query pattern, then replaced it with 3 batched JPQL queries and a role-agnostic Caffeine cache, with a 566-test suite as the safety net.", "Catalog p95 fell from 7.7 s to 118 ms (65×); throughput rose from 3 to 290 req/s."],
+            compare: {
+                note: 'Same k6 scripts before and after, against the same remote Neon instance.',
+                rows: [
+                    { label: 'Catalog p95 latency', before: 7700, after: 118, fmt: v => v >= 1000 ? (v / 1000) + ' s' : v + ' ms', lower: true },
+                    { label: 'Throughput', before: 3, after: 290, fmt: v => v + ' req/s', lower: false },
+                ],
+            },
             metric: ['7.7s → 118ms', 'catalog p95 under load'],
             tags: ['Java 21', 'Spring Boot', 'Hibernate · JPQL', 'PostgreSQL (Neon)', 'Caffeine', 'k6', 'React', 'JWT · OAuth2', 'JUnit · Mockito', 'Docker', 'GitHub Actions'],
             links: [],
@@ -69,8 +78,10 @@
             ],
         },
         {
-            kanji: '無限予測', color: 'var(--azure)',
+            color: 'var(--azure)',
             title: 'Retail Sales Forecasting', real: 'End-to-end demand forecasting + GenAI analyst',
+            slug: 'retail-forecasting',
+            summary: ["Classical models forecast national totals well, but they can’t plan stock at the store × product level.", "Trained LightGBM across 1,782 store × family series on 3.4M rows, summed them bottom-up, explained them with SHAP and shipped a Streamlit dashboard with an LLM analyst.", "5.42% national MAPE on a 16-day holdout, with 49.3% lower MAE than the SARIMA baseline."],
             metric: ['5.42% MAPE', 'bottom-up national aggregate'],
             tags: ['Python', 'LightGBM', 'Streamlit', 'SHAP', 'Google Gemini', 'RAG', 'Statsmodels'],
             links: [['Repo', 'https://github.com/Elite407/sales-forecasting'], ['Live demo', 'https://sales-forecasting-v001.streamlit.app']],
@@ -116,8 +127,10 @@
             ],
         },
         {
-            kanji: '意味虚空', color: 'var(--violet)',
+            color: 'var(--violet)',
             title: 'sDAC: Semantic Digital-Analog Converter', real: 'Research reproduction & extension · IEEE Trans. Commun.',
+            slug: 'sdac',
+            summary: ["The sDAC paper’s codebook lookup is brute force: O(M) work for every symbol.", "Reproduced the framework in PyTorch and replaced the lookup with a k-d tree nearest-neighbour search.", "O(log M) lookup, 16×–256× faster at 4–8 bits per symbol, across BPSK, QPSK and 16-QAM without retraining."],
             metric: ['16× – 256×', 'faster codebook lookup'],
             tags: ['PyTorch', 'Deep Learning', 'k-d Trees'],
             links: [['Paper', 'https://drive.google.com/file/d/11Z90m7VgisbUDpVEJi-DuzZS2pU539mb/view?usp=sharing']],
@@ -130,8 +143,10 @@
             ],
         },
         {
-            kanji: '金庫結界', color: 'var(--gold)',
+            color: 'var(--gold)',
             title: 'StockVault', real: 'Portfolio management database system',
+            slug: 'stockvault',
+            summary: ["A trading ledger has to settle orders, holdings and balances together without ever going inconsistent.", "Designed a 14-table BCNF PostgreSQL schema, 9 PL/pgSQL triggers for the trade lifecycle and 19 targeted indexes.", "Up to 900× faster reads at 1M rows (EXPLAIN ANALYZE), covered by a 7-module SQL test suite."],
             metric: ['900×', 'read speedup at 1M rows'],
             tags: ['PostgreSQL', 'PL/pgSQL', 'SQL'],
             links: [['Repo', 'https://github.com/Elite407/StockVault---Portfolio-Management-system']],
@@ -145,32 +160,35 @@
             ],
         },
         {
-            kanji: '千線競売', color: 'var(--crimson)',
+            color: 'var(--crimson)',
             title: 'Real-Time TCP Auction System', real: 'Multi-threaded auction server in pure C',
-            metric: ['5 pthreads', '· lock-free global state'],
+            slug: 'tcp-auction',
+            summary: ["A live auction needs many bidders at once with no races, no lost bids and no ghost clients.", "Built a multi-threaded server in pure C with a packed binary protocol, mutex and condition-variable synchronisation, and a PING/PONG heartbeat.", "Dead clients are evicted after a 10 s timeout, and the server shuts down cleanly on SIGINT and SIGPIPE."],
+            metric: ['5 pthreads', 'mutex + condvar sync · heartbeat eviction'],
             tags: ['C', 'POSIX Threads', 'TCP Sockets', 'Linux'],
             links: [['Repo', 'https://github.com/Elite407/tcp-auction-system']],
-            metrics: [['6', 'concurrent clients'], ['5', 'pthreads'], ['3-byte', 'TLV protocol'], ['10s', 'heartbeat timeout']],
+            metrics: [['5', 'thread roles'], ['3-byte', 'TLV header'], ['10 s', 'heartbeat timeout'], ['6', 'message types']],
             story: 'Building a real-time auction system from scratch in pure C — no frameworks, nothing beyond POSIX — forced me to confront every low-level concurrency pitfall head-on: race conditions, deadlocks, network byte-order mismatches and partial TCP reads. This is the kind of system behind trading floors and live bidding platforms, where a single race condition means lost transactions. The hardest part was designing the inactivity detection and heartbeat system that evicts dead clients without false positives.',
             points: [
-                'Architected a server handling <b>6 concurrent clients</b> with <b>5 pthreads</b> (admin, timer, inactivity monitor, client handlers) synchronized via mutexes, condition variables and <b>C11 _Atomic</b> for lock-free global state.',
+                'Architected a server handling <b>6 concurrent clients</b> with <b>5 pthreads</b> (admin, timer, inactivity monitor, client handlers) synchronized with mutexes and condition variables, plus <b>C11 _Atomic</b> flags for simple shared state. Tested with 6 concurrent clients.',
                 'Designed a <b>3-byte packed TLV binary protocol</b> with 6 message types, using htons/ntohs serialization and <b>MSG_WAITALL</b> for reliable TCP stream framing.',
                 'Implemented a sequence-number-guarded <b>inactivity countdown</b> (7s idle → 3-step sale finalization) and <b>PING/PONG heartbeat</b> (3s interval, 10s timeout) for dead-client eviction.',
                 'Added <b>SIGPIPE/SIGINT</b> handling for crash-safe shutdown, path-traversal-safe input sanitization, and macro logging with __func__ introspection.',
             ],
         },
         {
-            kanji: '不断転送', color: 'var(--flame)',
+            color: 'var(--flame)',
             title: 'Fault-Tolerant File Distribution', real: 'Topic-based binary file server in C · POSIX sockets + pthreads · team of 6',
+            slug: 'file-distribution',
+            summary: ["TCP can’t recover a transfer once the connection drops, and restarting from byte zero collapses under faults.", "My part: the 9-byte framed protocol, the multi-threaded server, the multi-node test harness, CI, and a fix for a resume bug caused by unordered readdir().", "At 2% injected faults, byte-offset resume kept 1.34 MB/s where restart-from-zero fell to 0.05 MB/s."],
             role: 'My part: 9-byte protocol design · multi-threaded server · multi-node test harness · CI/CD · resume fix · README',
-            metric: ['26.8×', 'session-resume vs stateless at 2% faults'],
+            metric: ['1.34 vs 0.05 MB/s', 'resume vs restart-from-zero at 2% faults'],
             tags: ['C', 'POSIX Sockets', 'POSIX Threads', 'Protocol Design', 'GitHub Actions'],
             links: [['Repo', 'https://github.com/Elite407/resilient-stream']],
             metrics: [
                 ['26.8×', 'session-resume vs stateless at 2% faults'],
                 ['0.05 → 1.34 MB/s', 'stateless vs resume at 2% faults'],
                 ['4.86×', 'concurrency speedup (4 parallel streams vs 1)'],
-                ['63.5 → 301.6 MB/s', 'fault-free baseline throughput'],
                 ['9 B', 'binary frame header'],
                 ['12', 'protocol message types']
             ],
@@ -179,7 +197,7 @@
                 '<b>The readdir() non-deterministic resume bug:</b> During checkpoint recovery testing, clients resuming after dropped connections occasionally received corrupted or mismatched files. Root cause: the server traversed topic directories using unordered <code>readdir()</code>, whose return order is filesystem-dependent and varied across reconnects, shifting file indices. I resolved this by refactoring enumeration to sorted <code>scandir()</code> for deterministic indexing across restarts, added strict bounds checks on topic and payload headers, and backported the patch across all server variants.',
                 '<b>Wire protocol & server engine:</b> Architected the <b>9-byte binary framed protocol</b> (1-byte type, 4-byte transaction ID, 4-byte payload length) in <code>protocol.h</code>, with atomic <code>send_all</code>/<code>recv_all</code> loops to survive partial I/O and <code>EINTR</code>, and <code>MSG_NOSIGNAL</code> to prevent process death on <code>SIGPIPE</code>. Designed the multi-threaded listener loop delegating clients to detached POSIX threads.',
                 '<b>Stateful resumption & parallel streaming:</b> Case 1 simulates stateless drops with recursive directory wipes. Case 2 maintains an in-memory <b>mutex-guarded session table</b> (64-bit session ID, file cursor, topic name); the client advances checkpoints only after disk <code>fwrite</code>, initiating a <code>RECONNECT_REQ</code> handshake that resumes via server <code>fseek</code>. Case 2 Enhanced distributes files across N parallel TCP connections via <code>index mod N</code> partitioning.',
-                '<b>Empirical benchmark results (committed CSV data):</b> Under 2% per-chunk fault injection (<code>Part2_throughput.csv</code>), the stateless pipeline collapses to <b>0.05 MB/s</b>, while stateful session resumption sustains <b>1.34 MB/s (a 26.8× throughput advantage)</b>, widening from 3.9× at 1% faults. In the parallel streaming suite (<code>Part2_Enhanced_throughput.csv</code>), scaling from 1 to 4 connections increased throughput from <b>0.42 to 2.04 MB/s (4.86× speedup)</b>. In fault-free baseline testing, session resumption delivers <b>301.6 MB/s</b> vs stateless 63.5 MB/s.',
+                '<b>Empirical benchmark results (committed CSV data):</b> Under 2% per-chunk fault injection (<code>Part2_throughput.csv</code>), the stateless pipeline collapses to <b>0.05 MB/s</b>, while stateful session resumption sustains <b>1.34 MB/s (a 26.8× throughput advantage)</b>, widening from 3.9× at 1% faults. In the parallel streaming suite (<code>Part2_Enhanced_throughput.csv</code>), scaling from 1 to 4 connections increased throughput from <b>0.42 to 2.04 MB/s (4.86× speedup)</b>.',
                 '<b>Saturation analysis & limitations:</b> In multi-client scaling (<code>Part1_throughput.csv</code>), throughput doubles near-linearly from 1 to 2 clients (<b>52.61 → 102.65 MB/s</b>), but plateaus at 4 and 8 clients (<b>102.26 → 112.16 MB/s</b>), indicating saturation at the link or disk I/O rather than the thread pool. <em>These are small lab runs, not a rigorous benchmark:</em> data reflects single runs per configuration without variance error bars, and the stateless baseline was permitted to spin on reconnects rather than backing off.',
                 '<b>CI/CD & documentation:</b> Configured GitHub Actions CI workflows (<code>build.yml</code>, <code>ci.yml</code>) compiling all four modules with <code>-Wall -Wextra</code> and running the end-to-end integration test suite (15/15 checks green on <code>main</code>). Authored the comprehensive <b>880+ line wire-protocol specification and run guide</b> in the project README.',
             ],
@@ -229,10 +247,8 @@
 
     $('#techGrid').innerHTML = TECHNIQUES.map(t => `
         <article class="tech-card reveal" style="--c:${t.color}">
-            <span class="tc-kanji" aria-hidden="true">${t.kanji}</span>
             <div class="tc-head">
                 <h3 class="tc-title">${t.title}</h3>
-                <span class="tc-jp kanji-deco" aria-hidden="true">${t.jp}</span>
             </div>
             ${t.groups ? t.groups.map(g => `
                 <div class="tech-group">
@@ -251,7 +267,6 @@
                 <span class="dc-idx">PROJECT ${String(i + 1).padStart(2, '0')} / ${String(DOMAINS.length).padStart(2, '0')}</span>
                 <span class="dc-open">case study</span>
             </div>
-            <div class="dc-kanji" aria-hidden="true">${d.kanji}</div>
             <h3 class="dc-title">${d.title}</h3>
             <p class="dc-real">${d.real}</p>
             ${d.role ? `<p class="dc-role mono">${d.role}</p>` : ''}
@@ -283,8 +298,7 @@
         });
     }
 
-    // The old sorcerer/plain text toggle is gone: the copy is plain English everywhere now,
-    // and the Japanese that remains is decoration only (aria-hidden in the markup).
+    // Clean up a key left by an older version of the site.
     localStorage.removeItem('mode');
 
     /* ---------------- TYPING ---------------- */
@@ -306,63 +320,14 @@
         })();
     }
 
-    /* ---------------- LOADER ---------------- */
-    // Short on purpose: a visitor's attention budget is ~20s, so the intro must not spend 3s of it.
-    const LOADER_MS = 1200;
-    const loader = $('#loader');
-    let loaderTimer;
-    const loaderVisible = () => loader.style.display !== 'none' && !loader.classList.contains('done');
-    function hideLoader() {
-        if (!loaderVisible()) return;
-        clearTimeout(loaderTimer);
-        loader.classList.add('done');
-        setTimeout(() => {
-            loader.style.display = 'none';
-            loader.setAttribute('inert', '');
-            body.classList.add('ready');
-            revealHero();
-        }, 450);
-    }
-    function playLoader() {
-        loader.style.display = '';
-        loader.removeAttribute('inert');
-        loader.classList.remove('done');
-        // restart CSS animations
-        $$('*', loader).forEach(el => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; });
-        loaderTimer = setTimeout(hideLoader, LOADER_MS);
-    }
-    // Any intent to interact dismisses it — not just the skip button and Enter.
-    $('#loaderSkip').addEventListener('click', e => { e.stopPropagation(); hideLoader(); });
-    loader.addEventListener('click', hideLoader);
-    document.addEventListener('keydown', () => { if (loaderVisible()) hideLoader(); });
-    addEventListener('wheel', () => { if (loaderVisible()) hideLoader(); }, { passive: true });
-    addEventListener('touchstart', () => { if (loaderVisible()) hideLoader(); }, { passive: true });
-
-    const noIntro = new URLSearchParams(location.search).has('nointro');
-    if (reduceMotion || noIntro || sessionStorage.getItem('seenIntro')) {
-        loader.style.display = 'none';
-        loader.setAttribute('inert', '');
-        requestAnimationFrame(revealHero);
-    } else {
-        sessionStorage.setItem('seenIntro', '1');
-        playLoader();
-    }
-    $('#logo').addEventListener('click', e => {
-        if (reduceMotion) return;
-        e.preventDefault();
-        window.scrollTo({ top: 0 });
-        playLoader();
-    });
+    /* ---------------- HERO REVEAL ---------------- */
+    // No intro loader: the content is the first thing a visitor sees.
+    sessionStorage.removeItem('seenIntro');
+    requestAnimationFrame(revealHero);
 
     function revealHero() {
         $$('.hero .reveal').forEach((el, i) => setTimeout(() => el.classList.add('in'), i * 110));
         setTimeout(() => $$('.hero [data-count]').forEach(countUp), 500);
-    }
-
-    /* ---------------- BLACK FLASH ---------------- */
-    const flash = $('#blackFlash');
-    function blackFlash() {
-        flash.classList.remove('on'); void flash.offsetWidth; flash.classList.add('on');
     }
 
     /* ---------------- REVEAL + COUNTERS ---------------- */
@@ -473,7 +438,7 @@
         card.addEventListener('mouseleave', () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
     }
 
-    /* ---------------- CURSED ENERGY CANVAS ---------------- */
+    /* ---------------- HERO PARTICLE CANVAS ---------------- */
     const cv = $('#energyCanvas');
     const ctx = cv.getContext('2d');
     let W, H, dpr, parts = [], heroVisible = true;
@@ -521,7 +486,7 @@
         if (heroVisible) {
             ctx.clearRect(0, 0, W, H);
 
-            // central cursed core glow eases toward the mouse
+            // soft glow eases toward the mouse
             const tx = mouse.x > 0 ? mouse.x : W * .72, ty = mouse.y > 0 ? mouse.y : H * .45;
             gx += (tx - gx) * .08; gy += (ty - gy) * .08;
             glow.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
@@ -616,24 +581,59 @@
         requestAnimationFrame(draw);
     }
 
-    /* ---------------- DOMAIN MODAL ---------------- */
+    /* ---------------- CASE STUDY MODAL ---------------- */
+    // Each case study has its own address (#work/<slug>), so it can be linked to directly,
+    // and the browser's back button closes it.
     const modal = $('#domainModal');
     const dmContent = $('#dmContent');
+    const SITE_URL = 'https://pranamya-sanghvi-portfolio.vercel.app/';
     let lastFocus;
+    let openIdx = -1;
+
+    const summaryHtml = d => d.summary ? `
+            <dl class="dm-summary">
+                ${[['Problem', d.summary[0]], ['What I did', d.summary[1]], ['Result', d.summary[2]]]
+                    .map(([k, v]) => `<div><dt class="mono">${k}</dt><dd>${v}</dd></div>`).join('')}
+            </dl>` : '';
+
+    // Before/after bars drawn from the project's own measured numbers (linear scale, so the gap is honest).
+    const compareHtml = d => d.compare ? `
+            <div class="dm-h">// Before → after</div>
+            <div class="dm-compare">
+                ${d.compare.rows.map(r => {
+                    const max = Math.max(r.before, r.after);
+                    const w = v => Math.max(0.8, (v / max) * 100).toFixed(1);
+                    const bar = (cls, word, v) => `<div class="cmp-bar ${cls}${w(v) < 30 ? ' short' : ''}" style="--w:${w(v)}%" aria-hidden="true"><i class="mono">${word}</i><span></span><b>${r.fmt(v)}</b></div>`;
+                    return `
+                <div class="cmp-row" role="img" aria-label="${esc(r.label)}: ${esc(r.fmt(r.before))} before, ${esc(r.fmt(r.after))} after">
+                    <div class="cmp-label">${r.label} <span class="mono">${r.lower ? 'lower is better' : 'higher is better'}</span></div>
+                    ${bar('is-before', 'before', r.before)}
+                    ${bar('is-after', 'after', r.after)}
+                </div>`;
+                }).join('')}
+                <p class="cmp-note mono">${d.compare.note}</p>
+            </div>` : '';
+
     function openDomain(i, x, y) {
         const d = DOMAINS[i];
+        openIdx = i;
         lastFocus = document.activeElement;
         modal.style.setProperty('--c', d.color);
         modal.style.setProperty('--ox', x + 'px');
         modal.style.setProperty('--oy', y + 'px');
         dmContent.innerHTML = `
             <div class="dm-chant">Project ${String(i + 1).padStart(2, '0')} / ${String(DOMAINS.length).padStart(2, '0')}</div>
-            <div class="dm-kanji" aria-hidden="true">${d.kanji}</div>
             <h2 class="dm-title" id="dmTitleLabel">${d.title}</h2>
             <p class="dm-real">${d.real}</p>
             ${d.role ? `<p class="dm-role mono">${d.role}</p>` : ''}
-            ${d.links.length ? `<div class="dm-links">${d.links.map(([l, h]) => `<a href="${h}" target="_blank" rel="noopener">${l} ↗</a>`).join('')}</div>` : `<p class="dm-note mono">${d.note || ''}</p>`}
+            ${d.note ? `<p class="dm-note mono">${d.note}</p>` : ''}
+            <div class="dm-links">
+                ${d.links.map(([l, h]) => `<a href="${h}" target="_blank" rel="noopener">${l} ↗</a>`).join('')}
+                <button type="button" class="dm-copy" data-copy-link="${SITE_URL}#work/${d.slug}">Copy link</button>
+            </div>
+            ${summaryHtml(d)}
             <div class="dm-metrics">${d.metrics.map(([b, s]) => `<div class="dm-metric"><b>${b}</b><span>${s}</span></div>`).join('')}</div>
+            ${compareHtml(d)}
             <div class="dm-h">// Context</div>
             <p class="dm-story">${d.story}</p>
             <div class="dm-h">// What I built</div>
@@ -658,15 +658,50 @@
             setBackgroundInert(true);
             $('#dmClose').focus({ preventScroll: true });
         };
-        if (!reduceMotion) { blackFlash(); setTimeout(go, 140); } else go();
+        go();
     }
     function closeDomain() {
+        const card = $(`.domain-card[data-idx="${openIdx}"]`);
+        openIdx = -1;
         modal.classList.remove('open');
         modal.setAttribute('aria-hidden', 'true');
         body.classList.remove('modal-open');
         setBackgroundInert(false);
-        if (lastFocus) lastFocus.focus({ preventScroll: true });
+        // Arriving from a shared link there is no previous focus: return focus to the project's card.
+        const target = lastFocus && lastFocus !== body ? lastFocus : card;
+        if (target) target.focus({ preventScroll: true });
     }
+
+    /* Routing: the hash is the source of truth for which case study is open. */
+    // True when the open case study has its own history entry (opened by a click or any in-page
+    // hash change), so closing can step back. False when the page was loaded straight onto it.
+    let pushedHash = false;
+    let pendingOrigin = null; // where the click happened, for the reveal animation
+    const projectFromHash = () => {
+        const m = location.hash.match(/^#work\/([\w-]+)$/);
+        return m ? DOMAINS.findIndex(d => d.slug === m[1]) : -1;
+    };
+    function route(onLoad = false) {
+        const i = projectFromHash();
+        if (i >= 0 && i !== openIdx) {
+            const o = pendingOrigin || { x: innerWidth / 2, y: innerHeight / 2 };
+            pendingOrigin = null;
+            pushedHash = !onLoad;
+            openDomain(i, o.x, o.y);
+        } else if (i < 0 && openIdx >= 0) {
+            pushedHash = false;
+            closeDomain();
+        }
+    }
+    function showProject(i, x, y) {
+        pendingOrigin = { x, y };
+        location.hash = 'work/' + DOMAINS[i].slug; // fires hashchange → route()
+    }
+    function requestClose() {
+        if (pushedHash) history.back(); // hashchange → route() closes it
+        else { history.replaceState(null, '', '#work'); closeDomain(); }
+    }
+    addEventListener('hashchange', () => route());
     // Keep the page behind the dialog out of the tab order and the accessibility tree.
     const backdropTargets = [$('#nav'), $('main'), $('.footer')].filter(Boolean);
     function setBackgroundInert(on) {
@@ -688,23 +723,29 @@
     // Click-outside-to-close. .dm-scroll is inset:0 and sits above .dm-barrier, so it is the
     // element that actually receives "outside" clicks — only close when the target is itself.
     const dmScroll = modal.querySelector('.dm-scroll');
-    dmScroll.addEventListener('click', e => { if (e.target === dmScroll) closeDomain(); });
+    dmScroll.addEventListener('click', e => { if (e.target === dmScroll) requestClose(); });
     $('#domainGrid').addEventListener('click', e => {
         const c = e.target.closest('.domain-card');
         if (!c) return;
         const r = c.getBoundingClientRect();
         const x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2;
-        openDomain(+c.dataset.idx, x, y);
+        showProject(+c.dataset.idx, x, y);
     });
     $('#domainGrid').addEventListener('keydown', e => {
         const c = e.target.closest('.domain-card');
         if (!c || (e.key !== 'Enter' && e.key !== ' ')) return;
         e.preventDefault();
         const r = c.getBoundingClientRect();
-        openDomain(+c.dataset.idx, r.left + r.width / 2, r.top + r.height / 2);
+        showProject(+c.dataset.idx, r.left + r.width / 2, r.top + r.height / 2);
     });
-    $('#dmClose').addEventListener('click', closeDomain);
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeDomain(); });
+    $('#dmClose').addEventListener('click', requestClose);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) requestClose(); });
+    dmContent.addEventListener('click', async e => {
+        const b = e.target.closest('[data-copy-link]');
+        if (!b) return;
+        try { await navigator.clipboard.writeText(b.dataset.copyLink); showToast('✓ link copied'); }
+        catch { showToast(b.dataset.copyLink); }
+    });
 
     /* ---------------- COPY + TOAST ---------------- */
     const toast = $('#toast');
@@ -765,7 +806,6 @@
             form.reset();
             submitText.textContent = 'Sent ✓';
             setNote('got it — I\'ll reply within a couple of days.', 'ok');
-            if (!reduceMotion) blackFlash();
             showToast('✓ message sent');
             setTimeout(() => { submitText.textContent = 'Send message'; submitBtn.disabled = false; }, 4000);
         } catch (err) {
@@ -794,4 +834,9 @@
     /* ---------------- INIT ---------------- */
     applyTheme();
     restartTyping();
+    // Opened from a shared case-study link: put the Work section behind the dialog, then open it.
+    if (projectFromHash() >= 0) {
+        $('#work').scrollIntoView({ behavior: 'instant' });
+        route(true);
+    }
 })();
