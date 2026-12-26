@@ -4,21 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pranamya Sanghvi — Data Science, AI/ML &amp; Systems | DA-IICT</title>
-    <meta name="description" content="Pranamya Sanghvi — B.Tech ICT at DA-IICT, Minor in Computational Science. Demand forecasting on 3.4M rows, fault-tolerant C servers, BCNF PostgreSQL schemas, tested Spring Boot backends.">
+    <meta name="description" content="Pranamya Sanghvi, B.Tech ICT at DA-IICT. I make backends and data pipelines faster and show the numbers: 7.7 s to 118 ms catalog latency, forecasting on 3.4M rows, fault-tolerant C servers.">
     <meta name="author" content="Pranamya Sanghvi">
-    <meta name="theme-color" content="#121019">
+    <meta name="theme-color" content="#EEF1F4">
     <link rel="canonical" href="https://pranamya-sanghvi-portfolio.vercel.app/">
     <script>
-        (function() {
+        (function () {
             var t = localStorage.getItem('theme');
-            if (t === 'light' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)) {
-                document.documentElement.classList.add('theme-light');
+            if (t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.setAttribute('data-theme', 'dark');
             }
         })();
     </script>
 
     <meta property="og:title" content="Pranamya Sanghvi — Data Science, AI/ML &amp; Systems">
-    <meta property="og:description" content="B.Tech ICT at DA-IICT. Forecasting pipelines, concurrent C servers, PostgreSQL internals and tested backends.">
+    <meta property="og:description" content="B.Tech ICT at DA-IICT. I make backends and data pipelines faster, and I show the numbers.">
     <meta property="og:image" content="https://pranamya-sanghvi-portfolio.vercel.app/images/og-image.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1376">
@@ -28,417 +28,35 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Pranamya Sanghvi — Data Science, AI/ML &amp; Systems">
-    <meta name="twitter:description" content="B.Tech ICT at DA-IICT. Forecasting pipelines, concurrent C servers, PostgreSQL internals and tested backends.">
+    <meta name="twitter:description" content="B.Tech ICT at DA-IICT. I make backends and data pipelines faster, and I show the numbers.">
     <meta name="twitter:image" content="https://pranamya-sanghvi-portfolio.vercel.app/images/og-image.jpg">
 
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Person","name":"Pranamya Sanghvi","jobTitle":"B.Tech ICT Student","url":"https://pranamya-sanghvi-portfolio.vercel.app/","knowsAbout":["Data Science","Machine Learning","PostgreSQL","Concurrent Systems","C","Java","Spring Boot"],"alumniOf":{"@type":"CollegeOrUniversity","name":"Dhirubhai Ambani University (DA-IICT)","address":{"@type":"PostalAddress","addressLocality":"Gandhinagar","addressCountry":"IN"}},"sameAs":["https://github.com/Elite407","https://linkedin.com/in/pranamya-sanghvi/","https://codeforces.com/profile/LogicsLord","https://leetcode.com/u/LogicsLord/"]}
     </script>
 
-    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;1,400&family=Caveat:wght@500..700&display=swap" rel="stylesheet">
 </head>
 <body>
-
-<!-- Cursor -->
-<div class="cursor-dot" id="cursorDot"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-
-<!-- Scroll progress -->
-<div class="blade-progress"><div class="blade-fill" id="bladeFill"></div></div>
-
-<!-- ============ NAV ============ -->
-<header class="nav" id="nav">
-    <a href="#top" class="nav-logo" id="logo" aria-label="Pranamya Sanghvi, back to top">
-        <span class="logo-mark" aria-hidden="true">PS</span>
-        <span class="logo-text">P<span class="red">.</span>SANGHVI</span>
-    </a>
-    <nav class="nav-links" id="navLinks">
-        <a href="#about"><span class="n">01</span><span>About</span></a>
-        <a href="#skills"><span class="n">02</span><span>Skills</span></a>
-        <a href="#work"><span class="n">03</span><span>Work</span></a>
-        <a href="#experience"><span class="n">04</span><span>Experience</span></a>
-        <a href="#results"><span class="n">05</span><span>Results</span></a>
-        <a href="#contact"><span class="n">06</span><span>Contact</span></a>
-    </nav>
-    <div class="nav-right">
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle light / dark mode" title="Toggle theme">
-            <span class="tt-icon sun" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-            </span>
-            <span class="tt-icon moon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-            </span>
-            <span class="tt-text mono" id="themeText">Dark</span>
-        </button>
-        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
-    </div>
-</header>
-
-<main id="top">
-
-<!-- ============ HERO ============ -->
-<section class="hero" id="hero">
-    <canvas id="energyCanvas" aria-hidden="true"></canvas>
-    <div class="hero-inner">
-        <div class="hero-copy">
-            <div class="hero-badge mono reveal">
-                <span class="pulse-dot"></span>
-                <span>Available for internships · data &amp; backend systems</span>
-            </div>
-            <h1 class="hero-name reveal">
-                <span class="line"><span class="word">PRANAMYA</span></span>
-                <span class="line"><span class="word outline">SANGHVI</span></span>
-            </h1>
-            <p class="hero-tag reveal">
-                <span class="mono red">&gt;</span>
-                <span id="typeText"></span><span class="type-caret">_</span>
-            </p>
-            <p class="hero-desc reveal">
-                B.Tech ICT student at <strong>DA-IICT</strong> with a Minor in Computational Science.
-                I build data and systems work end to end — <em>demand forecasting over 3.4M rows</em>,
-                <em>fault-tolerant servers in C</em>, <em>BCNF PostgreSQL schemas</em>, and
-                <em>Spring Boot backends I've profiled from seconds down to milliseconds</em>.
-            </p>
-            <div class="hero-cta reveal">
-                <a href="#work" class="btn btn-primary">
-                    <span>View work</span>
-                    <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-                </a>
-                <a href="Pranamya_Sanghvi_Resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost">
-                    <span>Resume</span> ↗
-                </a>
-            </div>
-        </div>
-
-        <figure class="hero-portrait reveal" id="heroPortrait">
-            <div class="hp-frame">
-                <img id="heroPhoto" src="images/pranamya.jpg"
-                     alt="Pranamya Sanghvi"
-                     width="640" height="800"
-                     decoding="async" fetchpriority="high">
-                <span class="hp-initials" aria-hidden="true">PS</span>
-            </div>
-        </figure>
-
-        <div class="hero-stats reveal">
-            <div class="stat">
-                <div class="stat-val stat-text">7.7s → 118ms</div>
-                <div class="stat-lbl">catalog response time, 65× faster · MySlate v1</div>
-            </div>
-            <div class="stat">
-                <div class="stat-val" data-count="5.42" data-dec="2" data-suffix="%">5.42%</div>
-                <div class="stat-lbl">forecast error on 3.4M sales rows · 49% below baseline</div>
-            </div>
-            <div class="stat">
-                <div class="stat-val" data-count="566">566</div>
-                <div class="stat-lbl">backend tests · 94% coverage · MySlate v1</div>
-            </div>
-            <div class="stat">
-                <div class="stat-val" data-count="8.42" data-dec="2">8.42</div>
-                <div class="stat-lbl">CPI · DA-IICT</div>
-            </div>
-        </div>
-    </div>
-    <a href="#about" class="scroll-cue mono">
-        <span>scroll</span>
-        <span class="cue-line"></span>
-    </a>
-</section>
-
-<!-- marquee band -->
-<div class="band" aria-hidden="true">
-    <div class="band-track">
-        <span>PYTHON</span><span>PYTORCH</span><span>POSTGRESQL</span><span>LIGHTGBM</span><span>SPRING BOOT</span><span>C · PTHREADS</span><span>SQL</span><span>RAG · GENAI</span>
-        <span>PYTHON</span><span>PYTORCH</span><span>POSTGRESQL</span><span>LIGHTGBM</span><span>SPRING BOOT</span><span>C · PTHREADS</span><span>SQL</span><span>RAG · GENAI</span>
-    </div>
-</div>
-
-<!-- ============ 01 ABOUT ============ -->
-<section class="section" id="about">
-    <div class="sec-head reveal">
-        <span class="sec-num mono">01 / About</span>
-        <h2 class="sec-title">The Builder.</h2>
-    </div>
-
-    <div class="profile-grid">
-        <div class="id-card reveal" id="idCard">
-            <div class="id-glare"></div>
-            <div class="id-top">
-                <span class="mono">DA-IICT · ICT + COMPUTATIONAL SCIENCE</span>
-            </div>
-            <div class="id-avatar">
-                <span>PS</span>
-                <svg class="id-avatar-ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/></svg>
-            </div>
-            <div class="id-rows">
-                <div class="id-row"><span>Name</span><b>Pranamya Sanghvi</b></div>
-                <div class="id-row"><span>Year</span><b>3rd year B.Tech</b></div>
-                <div class="id-row"><span>College</span><b>DA-IICT, Gandhinagar</b></div>
-                <div class="id-row"><span>Focus</span><b>Data Science · AI/ML · Systems</b></div>
-                <div class="id-row"><span>Status</span><b class="green">● Available for internships</b></div>
-            </div>
-            <div class="id-barcode mono" aria-hidden="true">║▌║█║▌│║▌║▌█ LOGICSLORD-407</div>
-        </div>
-
-        <div class="profile-story">
-            <p class="lead reveal">
-                (He/Him) · Gandhinagar, India. I'm a <strong>B.Tech Information &amp; Communication Technology</strong>
-                student at DA-IICT with a Minor in Computational Science, and most of what I enjoy sits where
-                messy real-world data meets code that has to keep running.
-            </p>
-            <p class="reveal">
-                I work end to end: feature engineering → modelling → explanation → deployment. I'm equally drawn
-                to the layer underneath — concurrency in C, query plans in PostgreSQL, and what a system does
-                when the network drops halfway through a transfer.
-            </p>
-            <p class="reveal">
-                I'm also <strong>Deputy Convener of the Academic Committee</strong>, where I represent 2,000+ students
-                to faculty and the Dean on grading, registration and academic policy.
-            </p>
-
-            <h3 class="sub-title mono reveal">// Education</h3>
-            <div class="edu-list">
-                <div class="edu reveal">
-                    <div class="edu-num" aria-hidden="true">01</div>
-                    <div>
-                        <div class="edu-name">Dhirubhai Ambani University (DA-IICT)</div>
-                        <div class="edu-meta">B.Tech ICT · Minor in Computational Science · <b>CPI 8.42</b></div>
-                        <div class="edu-meta mono">Aug 2024 – Present · Gandhinagar</div>
-                    </div>
-                </div>
-                <div class="edu reveal">
-                    <div class="edu-num" aria-hidden="true">02</div>
-                    <div>
-                        <div class="edu-name">Cosmos Castle International School</div>
-                        <div class="edu-meta">12th CBSE · <b>95.5%</b></div>
-                        <div class="edu-meta mono">2022 – 2024 · Gandhinagar</div>
-                    </div>
-                </div>
-                <div class="edu reveal">
-                    <div class="edu-num" aria-hidden="true">03</div>
-                    <div>
-                        <div class="edu-name">Ahmedabad Public School International</div>
-                        <div class="edu-meta">10th CBSE · <b>98%</b></div>
-                        <div class="edu-meta mono">2021 – 2022 · Ahmedabad</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ============ 02 SKILLS ============ -->
-<section class="section" id="skills">
-    <div class="sec-head reveal">
-        <span class="sec-num mono">02 / Skills</span>
-        <h2 class="sec-title">Technical Arsenal.</h2>
-    </div>
-    <p class="sec-intro reveal">The technologies, frameworks, and technical foundations I use across systems, data, and machine learning.</p>
-
-    <div class="tech-grid" id="techGrid"><!-- rendered by JS --></div>
-</section>
-
-<!-- ============ 03 WORK ============ -->
-<section class="section" id="work">
-    <div class="sec-head reveal">
-        <span class="sec-num mono">03 / Selected Work</span>
-        <h2 class="sec-title">Case Studies.</h2>
-    </div>
-    <p class="sec-intro reveal">Six projects across ML, databases and systems. Open one for the full write-up — context, what I built, and what the numbers do and don't prove.</p>
-
-    <div class="domain-grid" id="domainGrid"><!-- rendered by JS --></div>
-
+    <div id="root"></div>
     <noscript>
-        <ul class="noscript-list">
-            <li><b>MySlate</b> — 1-on-1 AI tutor for children aged 4–9 (Spring Boot, Python, React, PostgreSQL).
-                In its first version, a course platform, I diagnosed a 5N+1 query pattern and cut catalog p95 from
-                7.7s to 118ms (65×) with batched JPQL and a Caffeine cache, backed by 566 tests.
-                <a href="https://github.com/Elite407/MySlate">Repo</a> ·
-                <a href="https://github.com/Elite407/MySlate/blob/main/benchmarks/results/OPTIMIZATION-REPORT.md">Benchmark report</a></li>
-            <li><b>Retail Sales Forecasting</b> — demand forecasting + GenAI analyst; bottom-up LightGBM achieved 5.42% MAPE / 4.81% SMAPE on 3.4M rows (−49.3% MAE vs SARIMA baseline).
-                <a href="https://github.com/Elite407/sales-forecasting">Repo</a> ·
-                <a href="https://sales-forecasting-v001.streamlit.app">Live demo</a></li>
-            <li><b>Fault-Tolerant File Distribution</b> — topic-based binary file server in C with session resume under fault injection.
-                <a href="https://github.com/Elite407/resilient-stream">Repo</a></li>
-            <li><b>StockVault</b> — portfolio-management database: 14 BCNF tables, 9 PL/pgSQL triggers, 19 indexes.
-                <a href="https://github.com/Elite407/StockVault---Portfolio-Management-system">Repo</a></li>
-            <li><b>Real-Time TCP Auction System</b> — multi-threaded auction server in pure C with a packed TLV protocol.
-                <a href="https://github.com/Elite407/tcp-auction-system">Repo</a></li>
-            <li><b>sDAC</b> — reproduction and k-d tree extension of a semantic digital-analog converter (IEEE Trans. Commun.).
-                <a href="https://drive.google.com/file/d/11Z90m7VgisbUDpVEJi-DuzZS2pU539mb/view">Paper</a></li>
-        </ul>
+        <main style="max-width:720px;margin:40px auto;padding:0 20px;font-family:system-ui,sans-serif;line-height:1.6">
+            <h1>Pranamya Sanghvi</h1>
+            <p>B.Tech ICT at DA-IICT. I make backends and data pipelines faster, and I show the numbers.</p>
+            <ul>
+                <li><b>MySlate</b>: 1-on-1 AI tutor for children aged 4–9. In v1, a course platform, I cut catalog p95 from 7.7 s to 118 ms (65×). <a href="https://github.com/Elite407/MySlate">Repo</a></li>
+                <li><b>Retail Sales Forecasting</b>: bottom-up LightGBM on 3.4M rows, 49.3% lower MAE than SARIMA. <a href="https://github.com/Elite407/sales-forecasting">Repo</a></li>
+                <li><b>Fault-Tolerant File Distribution</b>: C file server with session resume. <a href="https://github.com/Elite407/resilient-stream">Repo</a></li>
+                <li><b>StockVault</b>: 14-table BCNF PostgreSQL database. <a href="https://github.com/Elite407/StockVault---Portfolio-Management-system">Repo</a></li>
+                <li><b>sDAC</b>: k-d tree extension of a semantic digital-analog converter. <a href="https://drive.google.com/file/d/11Z90m7VgisbUDpVEJi-DuzZS2pU539mb/view">Paper</a></li>
+                <li><b>Real-Time TCP Auction System</b>: multi-threaded server in pure C. <a href="https://github.com/Elite407/tcp-auction-system">Repo</a></li>
+            </ul>
+            <p><a href="/Pranamya_Sanghvi_Resume.pdf">Resume</a> · <a href="mailto:pranamyasanghvi@gmail.com">pranamyasanghvi@gmail.com</a></p>
+        </main>
     </noscript>
-</section>
-
-<!-- ============ 04 EXPERIENCE ============ -->
-<section class="section" id="experience">
-    <div class="sec-head reveal">
-        <span class="sec-num mono">04 / Experience</span>
-        <h2 class="sec-title">Experience &amp; Leadership.</h2>
-    </div>
-
-    <div class="mission-list">
-        <article class="mission reveal">
-            <div class="mission-rail"><span class="mission-node live"></span></div>
-            <div class="mission-body">
-                <div class="mission-top">
-                    <span class="grade-chip g-red">Leadership · Ongoing</span>
-                    <span class="mono dim">Apr 2025 – Present · DA-IICT</span>
-                </div>
-                <h3>Deputy Convener <span class="dim">@ Academic Committee</span></h3>
-                <p>Represent <b>2,000+ students</b> to faculty and the Dean — academic issue resolution, course
-                    registration, grade transparency and policy discussions.</p>
-            </div>
-        </article>
-        <article class="mission reveal">
-            <div class="mission-rail"><span class="mission-node"></span></div>
-            <div class="mission-body">
-                <div class="mission-top">
-                    <span class="grade-chip g-blue">Internship</span>
-                    <span class="mono dim">Dec 2025 · Ahmedabad</span>
-                </div>
-                <h3>Rural Intern <span class="dim">@ Craft Silicon Foundation India</span></h3>
-                <p>Digitized and cataloged <b>1,000+ books</b> for the NGO's Library Hub initiative, proposed an
-                    <b>IoT-based barcode automation system</b> for large-scale digitization, and supported procurement
-                    analysis for science education kits.</p>
-                <div class="mission-links">
-                    <a href="https://drive.google.com/file/d/1Hx7CCuTHYi7zalY4xThuRS1L3mAg5fPK/view?usp=sharing" target="_blank" rel="noopener">Certificate ↗</a>
-                    <a href="https://drive.google.com/file/d/1PH2sTgQvaDDgCGoGb89iOJ9hpmYbG88A/view?usp=sharing" target="_blank" rel="noopener">Report ↗</a>
-                </div>
-            </div>
-        </article>
-        <article class="mission reveal">
-            <div class="mission-rail"><span class="mission-node"></span></div>
-            <div class="mission-body">
-                <div class="mission-top">
-                    <span class="grade-chip g-gold">Leadership</span>
-                    <span class="mono dim">Apr 2025 · DA-IICT</span>
-                </div>
-                <h3>Operations Lead <span class="dim">@ Tic-Tech-Toe Hackathon</span></h3>
-                <p>Led end-to-end operations for a <b>200+ participant</b> hackathon, handling sponsorships,
-                    budgeting and event execution.</p>
-            </div>
-        </article>
-    </div>
-</section>
-
-<!-- ============ 05 RESULTS ============ -->
-<section class="section" id="results">
-    <div class="sec-head reveal">
-        <span class="sec-num mono">05 / Results</span>
-        <h2 class="sec-title">Milestones.</h2>
-    </div>
-    <p class="sec-intro reveal">Competitive programming and exam results. The Codeforces rating is fetched live from their API.</p>
-
-    <div class="rank-grid">
-        <a class="rank-card big reveal" href="https://codeforces.com/profile/LogicsLord" target="_blank" rel="noopener">
-            <div class="rank-top"><span class="rank-tier">Codeforces</span><span class="live mono" id="cfLive">● cached</span></div>
-            <div class="rank-val"><span id="cfRating">1376</span></div>
-            <div class="rank-sub">max rating · <span id="cfRank">LogicsLord</span></div>
-        </a>
-        <a class="rank-card reveal" href="https://leetcode.com/u/LogicsLord/" target="_blank" rel="noopener">
-            <div class="rank-top"><span class="rank-tier">LeetCode</span></div>
-            <div class="rank-val" data-count="1719">1,719</div>
-            <div class="rank-sub">max contest rating</div>
-        </a>
-        <div class="rank-card reveal">
-            <div class="rank-top"><span class="rank-tier">JEE Mains 2024</span></div>
-            <div class="rank-val" data-count="99.80" data-dec="2" data-suffix="%">99.80%</div>
-            <div class="rank-sub">percentile · AIR 3283</div>
-        </div>
-        <div class="rank-card reveal">
-            <div class="rank-top"><span class="rank-tier">JEE Advanced 2024</span></div>
-            <div class="rank-val"><span class="small">AIR</span> <span data-count="5878">5,878</span></div>
-            <div class="rank-sub">all-India rank</div>
-        </div>
-        <a class="rank-card reveal" href="https://drive.google.com/file/d/1qayCf0h9oPY11aAWRVLm5PR8qCZGd3ld/view?usp=sharing" target="_blank" rel="noopener">
-            <div class="rank-top"><span class="rank-tier">NSEP 2022</span><span class="mono dim">cert ↗</span></div>
-            <div class="rank-val"><span class="small">Top</span> 1%</div>
-            <div class="rank-sub">national, physics olympiad</div>
-        </a>
-        <a class="rank-card reveal" href="https://drive.google.com/file/d/1rxQDm0Tudib3uI-H10TfTX-2wkTZ9OZy/view?usp=sharing" target="_blank" rel="noopener">
-            <div class="rank-top"><span class="rank-tier">NSEA 2022</span><span class="mono dim">cert ↗</span></div>
-            <div class="rank-val"><span data-count="250">250</span><span class="small"> / 13,201</span></div>
-            <div class="rank-sub">national rank, astronomy</div>
-        </a>
-        <div class="rank-card reveal">
-            <div class="rank-top"><span class="rank-tier">INAO 2023</span></div>
-            <div class="rank-val small-val">National Stage</div>
-            <div class="rank-sub">qualified · astronomy olympiad</div>
-        </div>
-        <a class="rank-card wide reveal" href="https://takeuforward.org/profile/LogicsLord" target="_blank" rel="noopener">
-            <div class="rank-top"><span class="rank-tier">TakeUForward</span><span class="mono dim">profile ↗</span></div>
-            <div class="rank-val small-val">LogicsLord</div>
-            <div class="rank-sub">DSA training log</div>
-        </a>
-    </div>
-</section>
-
-<!-- ============ 06 CONTACT ============ -->
-<section class="section" id="contact">
-    <div class="sec-head reveal">
-        <span class="sec-num mono">06 / Contact</span>
-        <h2 class="sec-title">Let's talk.</h2>
-    </div>
-
-    <div class="vow-grid">
-        <div class="vow-left reveal">
-            <p class="lead">I'd like to contribute to teams building data-heavy pipelines, databases and backend systems. Internships, collaborations, or just an interesting problem — I reply to every message.</p>
-
-            <div class="contact-rows">
-                <button class="contact-row copy" data-copy="pranamyasanghvi@gmail.com">
-                    <span class="mono dim">email</span><span>pranamyasanghvi@gmail.com</span><span class="cr-act mono">copy</span>
-                </button>
-            </div>
-            <div class="socials">
-                <a href="https://github.com/Elite407" target="_blank" rel="noopener">GitHub ↗</a>
-                <a href="https://linkedin.com/in/pranamya-sanghvi/" target="_blank" rel="noopener">LinkedIn ↗</a>
-                <a href="https://codeforces.com/profile/LogicsLord" target="_blank" rel="noopener">Codeforces ↗</a>
-                <a href="https://leetcode.com/u/LogicsLord/" target="_blank" rel="noopener">LeetCode ↗</a>
-                <a href="https://takeuforward.org/profile/LogicsLord" target="_blank" rel="noopener">TUF ↗</a>
-            </div>
-        </div>
-
-        <form class="vow-form reveal" id="vowForm" novalidate>
-            <label><span class="mono">Name</span><input name="name" required autocomplete="name" placeholder="Your name"></label>
-            <label><span class="mono">Email</span><input name="email" type="email" required autocomplete="email" placeholder="you@company.com"></label>
-            <label><span class="mono">Message</span><textarea name="message" rows="5" required placeholder="What would you like to talk about?"></textarea></label>
-            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-            <button class="btn btn-primary" type="submit" id="formSubmit">
-                <span id="formSubmitText">Send message</span>
-                <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
-            <p class="form-note mono dim" id="formNote" role="status" aria-live="polite">goes straight to my inbox</p>
-        </form>
-    </div>
-</section>
-
-</main>
-
-<footer class="footer">
-    <div class="footer-big">PRANAMYA<span class="red">.</span></div>
-    <div class="footer-row mono">
-        <span>© 2026 · Pranamya Sanghvi</span>
-        <span class="dim">built with vanilla JS, no framework</span>
-        <a href="#top">back to top ↑</a>
-    </div>
-</footer>
-
-<!-- ============ CASE STUDY MODAL ============ -->
-<div class="domain-modal" id="domainModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="dmTitleLabel">
-    <div class="dm-barrier" id="dmBarrier"></div>
-    <div class="dm-scroll">
-        <button class="dm-close mono" id="dmClose" aria-label="Close case study">✕ close [esc]</button>
-        <div class="dm-content" id="dmContent"></div>
-    </div>
-</div>
-
-<div class="toast mono" id="toast" role="status" aria-live="polite">✓ copied</div>
-
-<script src="js/script.js"></script>
+    <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

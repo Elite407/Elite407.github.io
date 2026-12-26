@@ -36,6 +36,10 @@ implementation_plan.md
 .vercel
 .vercelignore
 
-# Image filtering (allow all images inside images/)
+# Image filtering (allow all images inside public/images/)
 *.png
-!images/**
+!public/images/**
+
+# Build
+node_modules/
+dist/
