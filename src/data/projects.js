@@ -44,6 +44,14 @@ export const PROJECTS = [
             'Shipped a Gemini analyst with <b>10 grounded tools</b>, OWASP-style prompt-injection guardrails, and a number check that rewrites or withholds answers containing unsupported figures. The guardrails blocked <b>24 of 24 offline attacks</b>, and 8 of 8 in a live test (4 of 8 without them).',
             '<b>Documented the limits.</b> For one store and one product family, error is 16.0% WMAPE against 17.5% for the simple average, a small lead (13 of 21 forecasts, p = 0.08). The simple average is better for fresh produce. The 55,025 varies between 50k and 70k across retrains. I withdrew an earlier claim of 43,947 MAE, because it was measured on only 5 days.',
         ],
+        shots: [
+            { src: 'images/projects/retail/overview.png', width: 1920, height: 1080, alt: 'Dashboard overview with 54 stores, 33 product families and a 16-day-ahead MAE of 55,025', caption: 'Overview: 54 stores, 33 product families, and the 16-day error of 55,025 MAE.' },
+            { src: 'images/projects/retail/model-comparison.png', width: 1920, height: 1080, alt: 'Model comparison table for 21 rolling 16-day forecasts, with LightGBM at 55,025 MAE', caption: 'Rolling 16-day benchmark: LightGBM 55,025 MAE, SARIMA 80,323, 4-week average 86,238.' },
+            { src: 'images/projects/retail/shap.png', width: 1920, height: 1080, alt: 'SHAP global feature importance and a breakdown of one flagged sales day', caption: 'SHAP: global feature ranking (7-day average, yesterday’s sales, promotions) and a breakdown of one flagged day.' },
+            { src: 'images/projects/retail/forecast-explorer.png', width: 1920, height: 1080, alt: 'Forecast explorer comparing each model with actual sales for one store and product family', caption: 'Forecast explorer: every model’s forecast against actual sales, for one store and product family.' },
+            { src: 'images/projects/retail/earthquake.png', width: 1389, height: 490, alt: 'Line chart of national daily sales from March to June 2016, with the April 16 earthquake marked and the relief window shaded', caption: 'National daily sales around the April 2016 earthquake, with the relief window shaded.' },
+            { src: 'images/projects/retail/genai-analyst.png', width: 1920, height: 1080, alt: 'Gemini analyst tab with suggested questions and the 10-tool description', caption: 'Gemini analyst with 10 grounded tools and guardrails.' },
+        ],
     },
     {
         color: 'var(--violet)',

@@ -136,7 +136,7 @@ export default function CaseSheet({ slug, onClose, onNavigate, toast }) {
 
             {project.shots?.length > 0 && (
               <section className="case-block">
-                <h3>Screenshots</h3>
+                <h3>Proof of work</h3>
                 <div className="case-shots">
                   {project.shots.map(s => (
                     <figure key={s.src}>
