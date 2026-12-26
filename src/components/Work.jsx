@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import SpotlightCard from '../reactbits/SpotlightCard.jsx';
 import RaceConsole, { useRace } from './Race.jsx';
 import Note from './Note.jsx';
+import Proof from './Proof.jsx';
 import Figs from './Figs.jsx';
 import { PROJECTS, ORDER } from '../data/projects.js';
 
@@ -15,7 +16,7 @@ const ROW_STACK = {
   'tcp-auction': 'C, POSIX threads, TCP',
 };
 
-export default function Work({ theme }) {
+export default function Work({ theme, reduced }) {
   const projects = ORDER.map(slug => PROJECTS.find(p => p.slug === slug));
   const race = useRace(projects.length);
   const { run } = race;
@@ -37,6 +38,8 @@ export default function Work({ theme }) {
             don't prove.
           </p>
         </div>
+
+        <Proof reduced={reduced} />
 
         <div className="race-wrap">
           <RaceConsole race={race} />

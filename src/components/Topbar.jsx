@@ -76,9 +76,15 @@ export default function Topbar({ theme, onToggleTheme, onOpenPalette }) {
   return (
     <header className={`topbar${scrolled ? ' is-scrolled' : ''}${menuOpen ? ' menu-open' : ''}`}>
       <div className="topbar-inner wrap">
-        <a className="wordmark" href="#top" onClick={() => setMenuOpen(false)}>
-          Pranamya Sanghvi
-        </a>
+        <div className="brand">
+          <a className="wordmark" href="#top" onClick={() => setMenuOpen(false)}>
+            Pranamya Sanghvi
+          </a>
+          <a className="status" href="#contact" onClick={() => setMenuOpen(false)}>
+            <span className="status-dot" aria-hidden="true" />
+            Open to internships
+          </a>
+        </div>
         <nav className="nav" id="site-nav" aria-label="Sections" ref={navRef}>
           <span
             className="nav-pill"

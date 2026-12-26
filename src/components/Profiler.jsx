@@ -150,7 +150,8 @@ export default function Profiler({ open, onToggle }) {
         tabIndex={ready ? 0 : -1}
       >
         <span className={`profiler-dot is-${rate(v.lcp, 2500, 4000)}`} aria-hidden="true" />
-        This page painted in <b>{fmtMs(v.lcp)}</b>
+        <span className="profiler-pill-text">This page painted in </span>
+        <b>{fmtMs(v.lcp)}</b>
       </button>
     </div>
   );

@@ -167,7 +167,7 @@ export default function App() {
         <Topbar theme={theme} onToggleTheme={toggleTheme} onOpenPalette={() => setPaletteOpen(true)} />
         <main id="top">
           <Hero theme={theme} reduced={reduced} toast={toast} />
-          <Work theme={theme} />
+          <Work theme={theme} reduced={reduced} />
           <Approach reduced={reduced} />
           <Experience />
           <About />
