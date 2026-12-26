@@ -4,13 +4,13 @@ import { Underlined } from './Note.jsx';
 const STEPS = [
   {
     title: 'Measure first',
-    body: 'Before changing anything, I get a number I trust: k6 load tests for MySlate, a held-out 16-day window for the forecaster, fault-injection runs for the file server.',
+    body: 'Before changing anything, I get a number I trust: latency benchmarks and k6 load tests for MySlate, a held-out 16-day window for the forecaster, fault-injection runs for the file server.',
   },
   {
     title: 'Fix the cause',
     body: (
       <>
-        The catalog was slow because each request fanned out into five extra queries per course,{' '}
+        The catalog was slow because each request ran about 25 queries, one after another,{' '}
         <Underlined>not because the database was slow</Underlined>. The resume bug came from <code>readdir()</code> returning files in a different order after
         each reconnect.
       </>

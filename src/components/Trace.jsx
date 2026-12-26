@@ -6,8 +6,8 @@ const BEFORE_MS = 7742;
 const AFTER_MS = 118;
 const ZOOM = 40;
 
-// Illustrative blocks: before, each course triggered five extra queries; after, three batched queries.
-const BEFORE_BLOCKS = 36;
+// Illustrative blocks: before, about 25 sequential queries per request; after, a cache hit.
+const BEFORE_BLOCKS = 25;
 
 export default function Trace() {
   const ref = useRef(null);
@@ -42,10 +42,7 @@ export default function Trace() {
           <span className="trace-label">After, {ZOOM}× zoom</span>
           <span className="trace-track">
             <span className="trace-bar is-after is-zoomed" style={{ width: `${zoomPct}%` }}>
-              <span className="blk blk-q" data-short="Q1">query 1</span>
-              <span className="blk blk-q" data-short="Q2">query 2</span>
-              <span className="blk blk-q" data-short="Q3">query 3</span>
-              <span className="blk blk-cache" data-short="C">cache</span>
+              <span className="blk blk-cache" data-short="cache">served from cache</span>
             </span>
           </span>
           <span className="trace-val" />
@@ -62,9 +59,9 @@ export default function Trace() {
         <mark>65× faster</mark> at p95
       </p>
       <figcaption>
-        p95 latency of the v1 course catalog API under load. Bar lengths are to scale; the blocks inside them are
-        illustrative. Before, each course in the list triggered five extra database queries; after, the whole list
-        needs three batched queries and is served from a cache.
+        p95 latency of the v1 course catalog API with 20 concurrent clients. Bar lengths are to scale; the blocks
+        inside them are illustrative. Before, one request ran about 25 queries in sequence. After, 3 batched queries
+        fill a cache, and most requests are served from it.
       </figcaption>
     </figure>
   );

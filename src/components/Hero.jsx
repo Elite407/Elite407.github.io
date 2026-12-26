@@ -120,7 +120,7 @@ export default function Hero({ theme, reduced, toast }) {
             </Figs>
             {stage >= 2 && (
               <Note className="note-hero" arrow="left">
-                same k6 script, same database. only the code changed
+                same benchmark script, same database. only the code changed
               </Note>
             )}
             </span>

@@ -3,18 +3,17 @@ import Figs from './Figs.jsx';
 
 /*
  * "Feel the 7.7 seconds": reload the project list the way MySlate's catalog loaded.
- * v1 replays the 5N+1 pattern at the measured p95 (7,742 ms); v2 replays the fix
- * (three batched queries and a cache hit) at 118 ms. Each project row stands in for a course.
+ * v1 replays the N+1 pattern (about 25 sequential queries) at the measured p95 (7,742 ms);
+ * v2 replays a cache hit at 118 ms. The query text is a simulation; the timings are measured. Each project row stands in for a course.
  */
 
 const V1_MS = 7742;
 const V2_MS = 118;
 
 const PER_COURSE = [
-  id => `SELECT * FROM lecture WHERE course_id = ${id}`,
-  id => `SELECT * FROM review WHERE course_id = ${id}`,
-  id => `SELECT * FROM enrollment WHERE course_id = ${id}`,
-  id => `SELECT * FROM bookmark WHERE course_id = ${id}`,
+  id => `SELECT count(*) FROM lectures WHERE course_id = ${id}`,
+  id => `SELECT avg(rating) FROM reviews WHERE course_id = ${id}`,
+  id => `SELECT * FROM reviews WHERE course_id = ${id}`,
   id => `SELECT * FROM users WHERE id = :instructor_of_${id}`,
 ];
 
@@ -29,10 +28,7 @@ const buildPlan = (mode, rows) => {
   }
   return {
     steps: [
-      { sql: 'SELECT c FROM Course c JOIN FETCH c.instructor', at: 34, reveal: 0 },
-      { sql: 'SELECT course_id, count(*) FROM lecture GROUP BY course_id', at: 68, reveal: 0 },
-      { sql: 'SELECT course_id, avg(rating) FROM review GROUP BY course_id', at: 100, reveal: 0 },
-      { sql: 'cache: catalog snapshot stored', at: V2_MS, reveal: rows },
+      { sql: 'cache hit: catalog snapshot', at: V2_MS, reveal: rows },
     ],
     total: V2_MS,
   };
@@ -100,10 +96,10 @@ export default function RaceConsole({ race }) {
   return (
     <div className={`race${running ? ' is-running' : ''}`} id="race">
       <div className="race-top">
-        <p className="race-intro">Load this list the way MySlate's catalog used to load, at the speed I measured.</p>
+        <p className="race-intro">Load this list the way MySlate's catalog used to load, at the p95 I measured. The queries are a simulation.</p>
         <div className="race-buttons" role="group" aria-label="Load the list">
           <button type="button" className={`btn btn-sm${mode === 'v1' ? ' is-active' : ''}`} onClick={() => run('v1')}>
-            Run v1: 5N+1 queries
+            Run v1: N+1 queries
           </button>
           <button type="button" className={`btn btn-sm${mode === 'v2' ? ' is-active' : ''}`} onClick={() => run('v2')}>
             Run v2: batched and cached
@@ -126,7 +122,7 @@ export default function RaceConsole({ race }) {
           <>
             <Figs before={fmt(results.v1.ms)} after={fmt(results.v2.ms)} play />{' '}
             <span className="race-verdict">
-              {results.v1.queries} queries became {results.v2.queries}. 65× faster at p95.
+              {results.v1.queries} queries became {results.v2.queries} on a cache hit. 65× faster at p95.
             </span>
           </>
         ) : running ? (
