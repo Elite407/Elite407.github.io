@@ -160,10 +160,10 @@ export default function Hero({ theme, reduced, toast }) {
       <div className="wrap">
         <dl className={`proof-strip${stage >= 2 ? ' is-on' : ''}`}>
           <div>
-            <dt>Retail forecast error against SARIMA (MAE)</dt>
+            <dt>Retail forecast error, 16 days ahead, vs a 4-week average (MAE)</dt>
             <dd>
-              <Figs before="86.6k" play={stage >= 2}>
-                <CountUp from={86.6} to={43.9} decimals={1} suffix="k" mode="roll" duration={1.2} delay={0.15} trigger="load" startWhen={stage >= 2} />
+              <Figs before="86.2k" play={stage >= 2}>
+                <CountUp from={86.2} to={55.0} decimals={1} suffix="k" mode="roll" duration={1.2} delay={0.15} trigger="load" startWhen={stage >= 2} />
               </Figs>
             </dd>
           </div>

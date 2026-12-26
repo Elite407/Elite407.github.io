@@ -28,51 +28,21 @@ export const PROJECTS = [
         color: 'var(--azure)',
         title: 'Retail Sales Forecasting', real: 'End-to-end demand forecasting + GenAI analyst',
         slug: 'retail-forecasting',
-        line: "Demand forecasting on 3.4M rows with SHAP explanations and an LLM analyst.",
-        result: {"label": "Forecast error against SARIMA (MAE)", "before": "86.6k", "after": "43.9k"},
-        summary: ["Classical models forecast national totals well, but they can’t plan stock at the store × product level.", "Trained LightGBM across 1,782 store × family series on 3.4M rows, summed them bottom-up, explained them with SHAP and shipped a Streamlit dashboard with an LLM analyst.", "5.42% national MAPE on a 16-day holdout, with 49.3% lower MAE than the SARIMA baseline."],
-        metric: ['5.42% MAPE', 'bottom-up national aggregate'],
-        tags: ['Python', 'LightGBM', 'Streamlit', 'SHAP', 'Google Gemini', 'RAG', 'Statsmodels'],
+        line: "Demand forecasting on 3.0M rows, with SHAP explanations and a guardrailed LLM analyst.",
+        result: {"label": "16-day forecast error vs a 4-week average (MAE)", "before": "86.2k", "after": "55.0k"},
+        summary: ["Stores plan stock about 16 days ahead, for each store and product. Classical models only forecast the national total, and on 16-day forecasts they barely beat a simple average of the last four weeks.", "Trained LightGBM across 1,782 store × family series on 3.0M rows and summed the forecasts bottom-up. I benchmarked it against ARIMA, SARIMA, Prophet and two simple baselines on 21 rolling 16-day forecasts, explained it with SHAP, and shipped a Streamlit dashboard with a guardrailed Gemini analyst.", "55,025 national MAE over 21 rolling 16-day forecasts: 36% below a 4-week weekday average and 32% below SARIMA (p = 0.004)."],
+        metric: ['55,025 MAE', 'national, 16 days ahead'],
+        tags: ['Python', 'LightGBM', 'SHAP', 'Statsmodels', 'Prophet', 'Streamlit', 'Google Gemini', 'TF-IDF retrieval'],
         links: [['Repo', 'https://github.com/Elite407/sales-forecasting'], ['Live demo', 'https://sales-forecasting-v001.streamlit.app']],
-        metrics: [['5.42%', 'national MAPE (4.81% SMAPE)'], ['43,947', 'national MAE (−49.3% vs SARIMA)'], ['1,782', 'store × family series'], ['7', 'Streamlit dashboard tabs'], ['5', 'grounded LLM tools']],
-        story: 'Retail demand forecasting is a high-stakes operational problem — overstocking wastes capital; stockouts forfeit revenue. I analyzed a 3.4 million-row dataset spanning 54 stores and 33 product families from Ecuadorian retailer Corporación Favorita. The core engineering insight was resolving the granularity mismatch: classical statistical models excel at national aggregates but fail operational sku-level demands, whereas bottom-up summation of granular LightGBM predictions cuts aggregate baseline error in half while remaining fully explainable through SHAP and an autonomous GenAI copilot.',
+        metrics: [['6.5%', 'national WMAPE, 16 days ahead'], ['55,025', 'national MAE (−36% vs 4-week average)'], ['1,782', 'store × family series'], ['8', 'Streamlit dashboard tabs'], ['10', 'grounded LLM tools']],
+        story: 'Retail demand forecasting is an operational problem: overstocking ties up money, stockouts lose sales. I worked with 3.0 million daily rows from Corporación Favorita, an Ecuadorian supermarket chain with 54 stores and 33 product families. Classical models forecast the national total, but stores need forecasts per store and product. I forecast all 1,782 store × family series with LightGBM and summed them. Then I tested the result against the strongest simple baseline I could find, not only against SARIMA.',
         points: [
-            'Cleaned, preprocessed and ran <b>exploratory data analysis</b> on the 3.4M-row dataset: isolated a <b>+14.8% biweekly payday lift</b>, proved resilient staple sales during the 2014–15 crude oil collapse, and captured emergency demand spikes following the April 2016 7.8M earthquake.',
-            'Benchmarked <b>ARIMA, SARIMA, Prophet and LightGBM</b>; resolved the granularity mismatch by aggregating 1,782 store×family LightGBM series bottom-up, achieving <b>5.42% MAPE / 4.81% SMAPE (43,947 MAE)</b> on the 16-day holdout — cutting SARIMA baseline error (86,618 MAE) by <b>49.3%</b>.',
-            'Applied <b>SHAP TreeExplainer</b> across 1,782 series to explain per-anomaly demand drivers at the row level; identified 7-day lag, promotions, and 14-day rolling mean as dominant global drivers, and built local waterfall decompositions for anomalous spikes.',
-            'Built and deployed an enterprise <b>7-tab Streamlit dashboard</b> for store-level forecasting, multi-category macro trends, classical model diagnostics, and SHAP explainability.',
-            'Shipped an autonomous GenAI analyst tab with <b>LLM function-calling (5 grounded tools)</b> and a <b>TF-IDF RAG pipeline</b> for natural-language queries over forecasts, anomalies and model metrics.',
-            '<b>Documented limitations:</b> Evaluated on a single 16-day holdout; row-level SMAPE is 70.33% on sparse zero-heavy series (national 4.81% SMAPE benefits from residual cancellation under summation); earthquake shock captured from training data rather than predicted a priori.',
-        ],
-        shots: [
-            {
-                src: 'images/projects/dashboard_overview.png',
-                alt: 'Streamlit dashboard executive overview displaying KPI telemetry, national daily trends, and historical timeline of macroeconomic shocks',
-                caption: 'Executive Overview: KPI telemetry, national daily trends, and historical timeline of macroeconomic shocks.',
-                width: 1920,
-                height: 1080
-            },
-            {
-                src: 'images/projects/dashboard_model_comparison.png',
-                alt: 'Master benchmark matrix comparing LightGBM, SARIMA, Prophet, and ARIMA across holdout MAE and MAPE metrics',
-                caption: 'Model Comparison: Benchmark matrix proving bottom-up LightGBM (43,947 MAE) achieves 49.3% error reduction over SARIMA.',
-                width: 1920,
-                height: 1080
-            },
-            {
-                src: 'images/projects/dashboard_shap_explainer.png',
-                alt: 'SHAP Explainable AI tab with global TreeExplainer feature importance beeswarm and local anomaly waterfall breakdown',
-                caption: 'SHAP Explainability: Side-by-side global feature ranking (lags, promotions) and local causal waterfall attribution.',
-                width: 1920,
-                height: 1080
-            },
-            {
-                src: 'images/projects/dashboard_genai_analyst.png',
-                alt: 'Autonomous GenAI decision copilot interface with Gemini function-calling and 5 grounded tools',
-                caption: 'GenAI Analyst: Conversational decision copilot using 5 grounded tools to query forecasts and explain anomalies.',
-                width: 1920,
-                height: 1080
-            }
+            'Cleaned and explored the 3.0M-row dataset. I measured the April 2016 earthquake’s effect against the same weeks in 2015: a <b>+17–45% lift</b> in GROCERY I, BEVERAGES and CLEANING. I also found that sales rise about <b>28% on the 1st of the month</b>, but only about 6% after the mid-month payday. The oil-price link turned out to be two trends moving together, not a real driver.',
+            'Benchmarked <b>ARIMA, SARIMA, Prophet, LightGBM, a seasonal naive and a 4-week weekday average</b> on 21 rolling 16-day forecasts. LightGBM reaches <b>55,025 MAE (6.5% WMAPE)</b>: 36% below the 4-week average (p = 0.007) and 32% below SARIMA (p = 0.004). SARIMA and Prophet are statistically tied, and neither clearly beats the 4-week average.',
+            'Explained the model with <b>SHAP TreeExplainer</b>. The 7-day average of sales accounts for about half of the total effect, followed by yesterday’s sales (about 20%) and same-day promotions (5%).',
+            'Built an <b>8-tab Streamlit dashboard</b>: forecast explorer, category trends, classical model diagnostics, SHAP, the model benchmark, the AI analyst, and an evals and safety tab.',
+            'Shipped a Gemini analyst with <b>10 grounded tools</b>, OWASP-style prompt-injection guardrails, and a number check that rewrites or withholds answers containing unsupported figures. The guardrails blocked <b>24 of 24 offline attacks</b>, and 8 of 8 in a live test (4 of 8 without them).',
+            '<b>Documented the limits.</b> For one store and one product family, error is 16.0% WMAPE against 17.5% for the simple average, a small lead (13 of 21 forecasts, p = 0.08). The simple average is better for fresh produce. The 55,025 varies between 50k and 70k across retrains. I withdrew an earlier claim of 43,947 MAE, because it was measured on only 5 days.',
         ],
     },
     {
