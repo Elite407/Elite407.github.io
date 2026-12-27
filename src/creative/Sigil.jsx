@@ -3,10 +3,19 @@
  * project and corps role. Every path uses pathLength="1" so CSS can draw it stroke by stroke.
  */
 
-const RING = 'M50 4 C 75.4 4, 96 24.6, 96 50 C 96 75.4, 75.4 96, 50 96 C 24.6 96, 4 75.4, 4 50 C 4 24.6, 24.6 4, 50 4';
-const INNER = 'M50 11 C 71.5 11, 89 28.5, 89 50 C 89 71.5, 71.5 89, 50 89 C 28.5 89, 11 71.5, 11 50 C 11 28.5, 28.5 11, 50 11';
+export const RING = 'M50 4 C 75.4 4, 96 24.6, 96 50 C 96 75.4, 75.4 96, 50 96 C 24.6 96, 4 75.4, 4 50 C 4 24.6, 24.6 4, 50 4';
+export const INNER = 'M50 11 C 71.5 11, 89 28.5, 89 50 C 89 71.5, 71.5 89, 50 89 C 28.5 89, 11 71.5, 11 50 C 11 28.5, 28.5 11, 50 11';
 
-const MOTIFS = {
+export const MOTIFS = {
+  // The domain crest shown on the medallion in the intro
+  domain: [
+    'M28 50 C 38 35, 62 35, 72 50 C 62 65, 38 65, 28 50',
+    'M50 43 C 53.9 43, 57 46.1, 57 50 C 57 53.9, 53.9 57, 50 57 C 46.1 57, 43 53.9, 43 50 C 43 46.1, 46.1 43, 50 43',
+    'M50 20 L 50 29',
+    'M50 71 L 50 80',
+    'M20 50 L 27 50',
+    'M73 50 L 80 50',
+  ],
   // Breathing styles
   database: [
     'M30 34 C 30 26, 70 26, 70 34 C 70 42, 30 42, 30 34',

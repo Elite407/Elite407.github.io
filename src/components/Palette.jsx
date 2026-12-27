@@ -40,7 +40,7 @@ export default function Palette({ open, onClose, actions }) {
       { group: 'Do', label: 'Run v1: feel the 7.7 seconds', keywords: 'race slow n+1 myslate', run: () => actions.race('v1') },
       { group: 'Do', label: 'Run v2: batched and cached', keywords: 'race fast myslate', run: () => actions.race('v2') },
       { group: 'Do', label: 'Show the live page profiler', keywords: 'performance vitals lcp fps', run: actions.profiler },
-      { group: 'Do', label: 'Switch playful or professional mode', keywords: 'playful anime domain expansion fun mode', run: actions.toggleMode },
+      { group: 'Do', label: 'Switch creative or professional mode', keywords: 'creative playful anime 3d domain expansion fun mode', run: actions.toggleMode },
       { group: 'Do', label: 'Switch light or dark theme', keywords: 'theme dark light mode', run: actions.toggleTheme },
       { group: 'Do', label: 'Copy email address', keywords: 'contact mail', run: actions.copyEmail },
       { group: 'Open', label: 'Resume (PDF)', keywords: 'cv', run: () => actions.open('/Pranamya_Sanghvi_Resume.pdf') },

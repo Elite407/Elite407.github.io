@@ -15,15 +15,18 @@ import { ArrowSymbol } from './components/Figs.jsx';
 import { PROJECTS } from './data/projects.js';
 import { copyText, useReducedMotion, useTheme, useToast } from './hooks.js';
 
-// Playful mode loads only when someone switches to it, so the professional site stays light.
-const loadPlayful = () => import('./playful/Playful.jsx');
-const Playful = lazy(loadPlayful);
+// Creative mode loads only when someone switches to it, so the professional site stays light.
+const loadCreative = () => import('./creative/Creative.jsx');
+const Creative = lazy(loadCreative);
 
 const MODE_KEY = 'site-mode';
 const initialMode = () => {
+  // 'playful' is the old name; links and saved choices that use it still open creative mode.
   const param = new URLSearchParams(window.location.search).get('mode');
-  if (param === 'playful' || param === 'professional') return param === 'playful' ? 'playful' : 'pro';
-  return localStorage.getItem(MODE_KEY) === 'playful' ? 'playful' : 'pro';
+  if (param === 'creative' || param === 'playful') return 'creative';
+  if (param === 'professional') return 'pro';
+  const saved = localStorage.getItem(MODE_KEY);
+  return saved === 'creative' || saved === 'playful' ? 'creative' : 'pro';
 };
 
 const slugFromHash = () => {
@@ -36,14 +39,14 @@ export default function App() {
   const reduced = useReducedMotion();
   const { message, shown, show: toast } = useToast();
 
-  // Professional or playful. Remembered, and shareable as ?mode=playful.
+  // Professional or creative. Remembered, and shareable as ?mode=creative.
   const [mode, setMode] = useState(initialMode);
   const [veil, setVeil] = useState(null);
   useEffect(() => {
     document.documentElement.setAttribute('data-mode', mode);
     localStorage.setItem(MODE_KEY, mode);
     const url = new URL(window.location.href);
-    if (mode === 'playful') url.searchParams.set('mode', 'playful');
+    if (mode === 'creative') url.searchParams.set('mode', 'creative');
     else url.searchParams.delete('mode');
     window.history.replaceState(window.history.state, '', url);
   }, [mode]);
@@ -53,7 +56,7 @@ export default function App() {
   const switchMode = useCallback(
     (target, event) => {
       if (target === mode || veil) return;
-      if (target === 'playful') loadPlayful();
+      if (target === 'creative') loadCreative();
       const rect = event?.currentTarget?.getBoundingClientRect?.();
       const x = rect ? rect.left + rect.width / 2 : window.innerWidth - 60;
       const y = rect ? rect.top + rect.height / 2 : 34;
@@ -170,7 +173,7 @@ export default function App() {
         }, 500);
       },
       profiler: () => setProfilerOpen(true),
-      toggleMode: () => switchMode(mode === 'playful' ? 'pro' : 'playful'),
+      toggleMode: () => switchMode(mode === 'creative' ? 'pro' : 'creative'),
       toggleTheme,
       copyEmail,
       open: url => window.open(url, '_blank', 'noopener'),
@@ -213,9 +216,9 @@ export default function App() {
         Skip to projects
       </a>
       <div className="page" inert={openSlug || paletteOpen ? true : undefined}>
-        {mode === 'playful' ? (
+        {mode === 'creative' ? (
           <Suspense fallback={<div className="mode-loading" aria-busy="true" />}>
-            <Playful theme={theme} toast={toast} onExit={e => switchMode('pro', e)} onOpenPalette={() => setPaletteOpen(true)} />
+            <Creative theme={theme} reduced={reduced} toast={toast} onExit={e => switchMode('pro', e)} onOpenPalette={() => setPaletteOpen(true)} />
           </Suspense>
         ) : (
           <>
@@ -223,8 +226,8 @@ export default function App() {
               theme={theme}
               onToggleTheme={toggleTheme}
               onOpenPalette={() => setPaletteOpen(true)}
-              onPlayful={e => switchMode('playful', e)}
-              onPreloadPlayful={loadPlayful}
+              onCreative={e => switchMode('creative', e)}
+              onPreloadCreative={loadCreative}
             />
             <main id="top">
               <Hero theme={theme} reduced={reduced} toast={toast} />
@@ -270,7 +273,7 @@ export default function App() {
       {veil && (
         <div className={`domain-veil is-${veil.phase}`} style={{ '--vx': `${veil.x}px`, '--vy': `${veil.y}px` }} aria-hidden="true">
           <div className="veil-text">
-            {veil.target === 'playful' ? (
+            {veil.target === 'creative' ? (
               <>
                 <span className="veil-kanji">領域展開</span>
                 <span className="veil-label">Domain Expansion</span>
