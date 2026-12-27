@@ -15,7 +15,7 @@ const SOCIALS = [
   ['TakeUForward', 'https://takeuforward.org/profile/LogicsLord'],
 ];
 
-export default function Contact({ theme, toast }) {
+export default function Contact({ theme, toast, title = "Let's talk", lede, submitLabel = 'Send message', sendingLabel = 'Sending…' }) {
   const fine = useFinePointer();
   const [status, setStatus] = useState({ kind: '', text: 'Goes straight to my inbox.' });
   const [sending, setSending] = useState(false);
@@ -51,9 +51,13 @@ export default function Contact({ theme, toast }) {
     <section className="section" id="contact" aria-labelledby="contact-h">
       <div className="wrap">
         <div className="section-head">
-          <h2 id="contact-h">Let's talk</h2>
+          <h2 id="contact-h">{title}</h2>
           <p className="lede">
-            Internships, collaborations or an interesting problem. <Underlined>I reply to every message.</Underlined>
+            {lede ?? (
+              <>
+                Internships, collaborations or an interesting problem. <Underlined>I reply to every message.</Underlined>
+              </>
+            )}
           </p>
         </div>
 
@@ -103,7 +107,7 @@ export default function Contact({ theme, toast }) {
             <div className="form-foot">
               <Magnet padding={40} magnetStrength={5} maxOffset={6} disabled={!fine}>
                 <button className="btn btn-primary" type="submit" disabled={sending}>
-                  {sending ? 'Sending…' : 'Send message'}
+                  {sending ? sendingLabel : submitLabel}
                 </button>
               </Magnet>
               <p className={`form-note${status.kind ? ` is-${status.kind}` : ''}`} role="status" aria-live="polite">

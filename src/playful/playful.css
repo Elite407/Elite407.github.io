@@ -1,0 +1,632 @@
+/* Brush lettering for the decorative Japanese, subset to the 21 characters this page uses. */
+@import url('https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap&text=%E4%B8%AD%E5%85%A8%E5%90%B8%E5%91%BC%E5%9F%9F%E5%B1%95%E6%9C%88%E6%B0%B4%E7%82%8E%E7%A5%93%E7%AD%89%E7%B4%9A%E8%A8%98%E9%8C%B2%E9%96%8B%E9%99%A4%E9%9A%8A%E9%9B%86%E9%9B%B7%E9%A0%98%E9%A2%A8');
+
+/* =========================================================
+   Playful mode: a night of cursed energy (Jujutsu Kaisen)
+   and breathing styles (Demon Slayer). Always dark.
+   ========================================================= */
+:root:root[data-mode='playful'] {
+  --paper: #0e0c1f;
+  --raised: #17142e;
+  --ink: #ede9fe;
+  --pencil: #a7a3c9;
+  --dot: #25204a;
+  --rule: #2e2a55;
+  --hl: #8b5cf6;
+  --on-hl: #ffffff;
+  --before: #ff7a8a;
+  --note: #8fb0ff;
+  --scrim: rgb(5 3 15 / 0.72);
+  --cursed: #4f7cff;
+  --hollow: #a46bff;
+  --f-brush: 'Yuji Syuku', 'Yu Mincho', 'Hiragino Mincho ProN', serif;
+  color-scheme: dark;
+}
+
+:root[data-mode='playful'] body {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 1px 1px, var(--dot) 1.1px, transparent 1.25px),
+    radial-gradient(60vw 50vh at 85% 0%, rgb(79 124 255 / 0.14), transparent 70%),
+    radial-gradient(50vw 50vh at 0% 40%, rgb(164 107 255 / 0.1), transparent 70%);
+  background-size: 24px 24px, 100% 100%, 100% 100%;
+  background-attachment: scroll, fixed, fixed;
+}
+
+.p-kanji,
+.p-vertical,
+.p-style-kanji {
+  font-family: var(--f-brush);
+  font-weight: 400;
+}
+
+/* ---------- Top bar ---------- */
+.p-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+.p-topbar.is-scrolled {
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom-color: var(--rule);
+}
+.p-topbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  height: 68px;
+}
+.p-wordmark {
+  margin-right: auto;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.p-nav {
+  display: flex;
+  gap: 0.25rem;
+}
+.p-nav a {
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.93rem;
+  color: var(--pencil);
+  text-decoration: none;
+  transition: color 0.2s, background-color 0.2s;
+}
+.p-nav a:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--hollow) 18%, transparent);
+}
+.p-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.p-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  min-height: 40px;
+  padding: 0.5rem 1rem;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(var(--raised), var(--raised)) padding-box,
+    linear-gradient(120deg, var(--cursed), var(--hollow)) border-box;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: transform 0.15s var(--ease), box-shadow 0.3s;
+}
+.p-mode-btn:hover {
+  box-shadow: 0 0 22px -4px var(--hollow);
+}
+.p-mode-btn:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Intro: the domain ---------- */
+.p-intro {
+  position: relative;
+  min-height: calc(100vh - 68px);
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 48px 0 64px;
+}
+.p-rings {
+  position: absolute;
+  right: -12vw;
+  top: 50%;
+  width: min(80vw, 760px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  z-index: -1;
+}
+.p-rings span {
+  position: absolute;
+  inset: calc((var(--r) - 1) * 12%);
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--hollow) 45%, transparent);
+  box-shadow: 0 0 40px -10px var(--hollow) inset;
+  animation: ring-spin calc(40s + var(--r) * 12s) linear infinite;
+}
+.p-rings span:nth-child(even) {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--cursed) 50%, transparent);
+  animation-direction: reverse;
+}
+.p-rings::after {
+  content: '';
+  position: absolute;
+  inset: 34%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(164 107 255 / 0.55), rgb(79 124 255 / 0.15) 55%, transparent 72%);
+  filter: blur(6px);
+}
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.p-vertical {
+  position: absolute;
+  right: 4vw;
+  top: 50%;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+  white-space: nowrap; /* one column, read top to bottom */
+  font-size: clamp(3.5rem, 7.5vh, 7rem);
+  line-height: 1;
+  color: color-mix(in srgb, var(--ink) 10%, transparent);
+  z-index: -1;
+  user-select: none;
+}
+.p-eyebrow {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  color: var(--note);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.p-eyebrow .p-kanji {
+  font-size: 1.35rem;
+  color: var(--hollow);
+}
+.p-title {
+  margin-top: 0.6rem;
+  font-size: clamp(3rem, 1.3rem + 7.2vw, 7.2rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  max-width: 11ch;
+  background: linear-gradient(110deg, #ffffff 30%, var(--note) 60%, var(--hollow));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.p-technique {
+  margin-top: 1.2rem;
+  font-family: var(--f-display);
+  font-size: clamp(1.3rem, 1rem + 1.4vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.p-technique strong {
+  color: var(--hollow);
+  font-weight: 700;
+}
+.p-sub {
+  margin-top: 0.9rem;
+  max-width: 54ch;
+  color: var(--pencil);
+  font-size: 1.1rem;
+}
+.p-proof {
+  list-style: none;
+  margin: 1.8rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.p-proof li {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--raised) 80%, transparent);
+}
+.p-proof .figs {
+  font-size: 1.1rem;
+}
+.p-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+:root[data-mode='playful'] .btn-primary {
+  --b-bg: linear-gradient(120deg, var(--cursed), var(--hollow));
+  background: linear-gradient(120deg, var(--cursed), var(--hollow));
+  border-color: transparent;
+  color: #fff;
+}
+:root[data-mode='playful'] .btn-primary:hover {
+  box-shadow: 0 0 26px -6px var(--hollow);
+}
+
+/* ---------- Sigils ---------- */
+.sigil {
+  display: block;
+  overflow: visible;
+}
+.sigil path {
+  stroke: var(--c, var(--hollow));
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.7s var(--ease) calc(var(--j) * 0.09s);
+}
+.sigil .sigil-ring {
+  stroke-width: 1.6;
+}
+.sigil .sigil-inner {
+  stroke-width: 1;
+  opacity: 0.6;
+}
+.is-drawn .sigil path {
+  stroke-dashoffset: 0;
+}
+.p-sigil {
+  width: 64px;
+  height: 64px;
+  flex: none;
+  transition: transform 0.6s var(--ease), filter 0.4s;
+}
+
+/* ---------- Breathing styles ---------- */
+.p-section .section-head h2 {
+  margin-top: 0.4rem;
+}
+.p-styles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 1.1rem;
+}
+.p-style {
+  position: relative;
+  padding: 1.3rem 1.3rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  background: var(--raised);
+  box-shadow: inset 0 3px 0 var(--c);
+  overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s var(--ease);
+}
+.p-style:hover {
+  border-color: color-mix(in srgb, var(--c) 60%, var(--rule));
+}
+.p-style:hover .p-sigil {
+  transform: rotate(-14deg);
+  filter: drop-shadow(0 0 10px var(--c));
+}
+.p-style-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.p-style-head h3 {
+  font-size: 1.35rem;
+}
+.p-style-kanji {
+  position: absolute;
+  right: 0.8rem;
+  top: 0.4rem;
+  font-size: 3.4rem;
+  line-height: 1;
+  color: var(--c);
+  opacity: 0.22;
+}
+.p-forms {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+}
+.p-forms a {
+  display: grid;
+  grid-template-columns: 6.2rem minmax(0, 1fr);
+  column-gap: 0.75rem;
+  row-gap: 0.1rem;
+  padding: 0.65rem 0.6rem;
+  border-top: 1px solid var(--rule);
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+.p-forms li:first-child a {
+  border-top-color: transparent;
+}
+.p-forms a:hover {
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+}
+.p-form-n {
+  grid-row: span 2;
+  font-size: 0.82rem;
+  color: var(--c);
+  padding-top: 0.15rem;
+}
+.p-form-name {
+  font-weight: 700;
+}
+.p-form-detail {
+  font-size: 0.92rem;
+  color: var(--pencil);
+}
+
+/* ---------- Exorcism records ---------- */
+.p-records {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
+  gap: 1.1rem;
+}
+.p-records > li {
+  display: flex;
+}
+.p-record {
+  --c: var(--note);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.3rem;
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  background: var(--raised);
+  text-decoration: none;
+  transition: transform 0.35s var(--ease), border-color 0.3s, box-shadow 0.35s;
+}
+.p-record.grade-special-grade {
+  --c: var(--hollow);
+}
+.p-record.grade-grade-1 {
+  --c: var(--cursed);
+}
+.p-record:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--c) 60%, var(--rule));
+  box-shadow: 0 24px 50px -30px var(--c);
+  text-decoration: none;
+}
+.p-record:hover .p-sigil {
+  transform: rotate(18deg) scale(1.05);
+  filter: drop-shadow(0 0 12px var(--c));
+}
+.p-record-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.p-record .p-sigil {
+  width: 56px;
+  height: 56px;
+}
+.p-grade {
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--c);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--c);
+}
+.p-curse {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 1.45rem;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.p-lore {
+  color: var(--pencil);
+}
+.p-muted {
+  color: var(--pencil);
+  font-size: 0.88rem;
+  margin-right: 0.3rem;
+}
+.p-result {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-top: 0.2rem;
+}
+.p-open {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  font-weight: 600;
+  color: var(--c);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- Total Concentration ---------- */
+.p-conc {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 1.1rem;
+}
+.p-conc-step {
+  padding: 1.3rem;
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  background: var(--raised);
+}
+.p-conc-n {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid var(--hollow);
+  color: var(--hollow);
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 1.2rem;
+  transition: background-color 0.5s, color 0.5s, box-shadow 0.5s;
+}
+.p-conc-step.is-drawn .p-conc-n {
+  background: var(--hollow);
+  color: #fff;
+  box-shadow: 0 0 24px -4px var(--hollow);
+}
+.p-conc-step h3 {
+  margin-top: 0.9rem;
+}
+.p-conc-step p {
+  margin-top: 0.4rem;
+  color: var(--pencil);
+}
+
+/* ---------- The Corps ---------- */
+.p-corps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  max-width: 860px;
+}
+.p-corps-item {
+  --c: var(--note);
+  display: flex;
+  gap: 1.1rem;
+  align-items: flex-start;
+  padding: 1.2rem 1.3rem;
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  background: var(--raised);
+}
+.p-corps-item h3 {
+  font-size: 1.25rem;
+}
+.p-real {
+  margin: 0.2rem 0 0.4rem;
+  font-size: 0.92rem;
+  color: var(--note);
+}
+.p-corps-item p:last-child {
+  color: var(--pencil);
+}
+
+/* ---------- Grade assessment ---------- */
+.p-report {
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px dashed color-mix(in srgb, var(--hollow) 60%, var(--rule));
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--raised) 85%, transparent);
+}
+.p-grades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  margin: 0;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.p-grades > div {
+  flex: 1 1 200px;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 0.2rem;
+  padding: 1rem 1.1rem;
+  background: var(--raised);
+}
+.p-grades dt {
+  font-size: 0.86rem;
+  color: var(--pencil);
+}
+.p-grades dd {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 1.45rem;
+  letter-spacing: -0.02em;
+}
+.p-verdict {
+  margin-top: 1.1rem;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+.p-verdict mark {
+  background: var(--hl);
+  color: var(--on-hl);
+  padding: 0.05em 0.35em;
+  border-radius: 0.25em;
+}
+
+/* ---------- Send a crow ---------- */
+.p-crow-wrap {
+  position: relative;
+}
+.p-crow {
+  --c: var(--note);
+  position: absolute;
+  right: max(var(--gutter), calc((100vw - var(--wrap)) / 2));
+  top: clamp(56px, 9vw, 110px);
+  width: 84px;
+  height: 84px;
+  opacity: 0.9;
+}
+.p-crow path {
+  stroke-dashoffset: 0;
+}
+
+/* ---------- Case studies open as a domain expanding ---------- */
+:root[data-mode='playful'] .sheet-panel {
+  clip-path: circle(0% at 50% 30%);
+  transition: clip-path 0.75s var(--ease), opacity 0.3s, transform 0.5s var(--ease);
+}
+:root[data-mode='playful'] .sheet.is-open .sheet-panel {
+  clip-path: circle(150% at 50% 30%);
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 960px) {
+  .p-nav {
+    display: none;
+  }
+}
+@media (max-width: 720px) {
+  .p-vertical {
+    display: none;
+  }
+  .p-rings {
+    right: -40vw;
+    width: 120vw;
+    opacity: 0.6;
+  }
+  .p-crow {
+    display: none;
+  }
+  .p-forms a {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .p-form-n {
+    grid-row: auto;
+  }
+}
+@media (max-width: 420px) {
+  .p-mode-btn {
+    padding: 0.45rem 0.75rem;
+    font-size: 0.85rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .p-rings span {
+    animation: none;
+  }
+}

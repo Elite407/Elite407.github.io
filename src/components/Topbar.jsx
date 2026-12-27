@@ -8,7 +8,7 @@ const LINKS = [
   ['contact', 'Contact'],
 ];
 
-export default function Topbar({ theme, onToggleTheme, onOpenPalette }) {
+export default function Topbar({ theme, onToggleTheme, onOpenPalette, onPlayful, onPreloadPlayful }) {
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
   const [active, setActive] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -101,8 +101,15 @@ export default function Topbar({ theme, onToggleTheme, onOpenPalette }) {
               {label}
             </a>
           ))}
+          <button className="nav-playful" type="button" onClick={e => { setMenuOpen(false); onPlayful(e); }}>
+            Playful mode
+          </button>
         </nav>
         <div className="topbar-actions">
+          <button className="playful-btn" type="button" onClick={onPlayful} onMouseEnter={onPreloadPlayful} onFocus={onPreloadPlayful}>
+            <span className="playful-spark" aria-hidden="true" />
+            Playful mode
+          </button>
           <button className="palette-btn" type="button" onClick={onOpenPalette} aria-label="Open command palette" aria-keyshortcuts={isMac ? 'Meta+K' : 'Control+K'}>
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
               <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" strokeWidth="2" />

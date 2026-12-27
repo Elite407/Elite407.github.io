@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Topbar from './components/Topbar.jsx';
 import Hero from './components/Hero.jsx';
 import Work from './components/Work.jsx';
@@ -15,6 +15,17 @@ import { ArrowSymbol } from './components/Figs.jsx';
 import { PROJECTS } from './data/projects.js';
 import { copyText, useReducedMotion, useTheme, useToast } from './hooks.js';
 
+// Playful mode loads only when someone switches to it, so the professional site stays light.
+const loadPlayful = () => import('./playful/Playful.jsx');
+const Playful = lazy(loadPlayful);
+
+const MODE_KEY = 'site-mode';
+const initialMode = () => {
+  const param = new URLSearchParams(window.location.search).get('mode');
+  if (param === 'playful' || param === 'professional') return param === 'playful' ? 'playful' : 'pro';
+  return localStorage.getItem(MODE_KEY) === 'playful' ? 'playful' : 'pro';
+};
+
 const slugFromHash = () => {
   const m = window.location.hash.match(/^#work\/([\w-]+)$/);
   return m && PROJECTS.some(p => p.slug === m[1]) ? m[1] : null;
@@ -24,6 +35,43 @@ export default function App() {
   const [theme, toggleTheme] = useTheme();
   const reduced = useReducedMotion();
   const { message, shown, show: toast } = useToast();
+
+  // Professional or playful. Remembered, and shareable as ?mode=playful.
+  const [mode, setMode] = useState(initialMode);
+  const [veil, setVeil] = useState(null);
+  useEffect(() => {
+    document.documentElement.setAttribute('data-mode', mode);
+    localStorage.setItem(MODE_KEY, mode);
+    const url = new URL(window.location.href);
+    if (mode === 'playful') url.searchParams.set('mode', 'playful');
+    else url.searchParams.delete('mode');
+    window.history.replaceState(window.history.state, '', url);
+  }, [mode]);
+
+  // Switching plays a Domain Expansion: a circle of energy opens from the button, the site
+  // changes underneath it, then the veil fades. Reduced motion switches straight away.
+  const switchMode = useCallback(
+    (target, event) => {
+      if (target === mode || veil) return;
+      if (target === 'playful') loadPlayful();
+      const rect = event?.currentTarget?.getBoundingClientRect?.();
+      const x = rect ? rect.left + rect.width / 2 : window.innerWidth - 60;
+      const y = rect ? rect.top + rect.height / 2 : 34;
+      if (reduced) {
+        setMode(target);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        return;
+      }
+      setVeil({ x, y, target, phase: 'cover' });
+      window.setTimeout(() => {
+        setMode(target);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        setVeil(v => v && { ...v, phase: 'reveal' });
+      }, 720);
+      window.setTimeout(() => setVeil(null), 1420);
+    },
+    [mode, veil, reduced]
+  );
 
   // Each case study has its own address (#work/<slug>): it can be shared, and Back closes it.
   const [openSlug, setOpenSlug] = useState(null);
@@ -122,6 +170,7 @@ export default function App() {
         }, 500);
       },
       profiler: () => setProfilerOpen(true),
+      toggleMode: () => switchMode(mode === 'playful' ? 'pro' : 'playful'),
       toggleTheme,
       copyEmail,
       open: url => window.open(url, '_blank', 'noopener'),
@@ -139,7 +188,7 @@ export default function App() {
         );
       },
     };
-  }, [reduced, toast, toggleTheme, navigate]);
+  }, [reduced, toast, toggleTheme, navigate, switchMode, mode]);
 
   // While a case study is open: lock page scroll, and send focus back where it came from afterwards.
   useEffect(() => {
@@ -164,21 +213,35 @@ export default function App() {
         Skip to projects
       </a>
       <div className="page" inert={openSlug || paletteOpen ? true : undefined}>
-        <Topbar theme={theme} onToggleTheme={toggleTheme} onOpenPalette={() => setPaletteOpen(true)} />
-        <main id="top">
-          <Hero theme={theme} reduced={reduced} toast={toast} />
-          <Work theme={theme} reduced={reduced} />
-          <Approach reduced={reduced} />
-          <Experience />
-          <About />
-          <Contact theme={theme} toast={toast} />
-        </main>
-        <footer className="footer">
-          <div className="wrap footer-inner">
-            <p>© 2026 Pranamya Sanghvi</p>
-            <a href="#top">Back to top</a>
-          </div>
-        </footer>
+        {mode === 'playful' ? (
+          <Suspense fallback={<div className="mode-loading" aria-busy="true" />}>
+            <Playful theme={theme} toast={toast} onExit={e => switchMode('pro', e)} onOpenPalette={() => setPaletteOpen(true)} />
+          </Suspense>
+        ) : (
+          <>
+            <Topbar
+              theme={theme}
+              onToggleTheme={toggleTheme}
+              onOpenPalette={() => setPaletteOpen(true)}
+              onPlayful={e => switchMode('playful', e)}
+              onPreloadPlayful={loadPlayful}
+            />
+            <main id="top">
+              <Hero theme={theme} reduced={reduced} toast={toast} />
+              <Work theme={theme} reduced={reduced} />
+              <Approach reduced={reduced} />
+              <Experience />
+              <About />
+              <Contact theme={theme} toast={toast} />
+            </main>
+            <footer className="footer">
+              <div className="wrap footer-inner">
+                <p>© 2026 Pranamya Sanghvi</p>
+                <a href="#top">Back to top</a>
+              </div>
+            </footer>
+          </>
+        )}
       </div>
 
       <CaseSheet slug={openSlug} onClose={close} onNavigate={navigate} toast={toast} />
@@ -203,6 +266,21 @@ export default function App() {
       <div className={`toast${shown ? ' is-shown' : ''}`} role="status" aria-live="polite">
         {message}
       </div>
+
+      {veil && (
+        <div className={`domain-veil is-${veil.phase}`} style={{ '--vx': `${veil.x}px`, '--vy': `${veil.y}px` }} aria-hidden="true">
+          <div className="veil-text">
+            {veil.target === 'playful' ? (
+              <>
+                <span className="veil-kanji">領域展開</span>
+                <span className="veil-label">Domain Expansion</span>
+              </>
+            ) : (
+              <span className="veil-label">Professional mode</span>
+            )}
+          </div>
+        </div>
+      )}
     </>
   );
 }
