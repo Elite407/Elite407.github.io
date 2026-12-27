@@ -92,7 +92,7 @@ function Intro({ onExit }) {
           Cursed technique: <strong>making slow systems fast.</strong>
         </p>
         <p className="p-sub">
-          Third-year ICT student at DA-IICT. I exorcise slow queries, dropped connections and forecasts that can't beat an
+          Third-year ICT student with a minor in Computational Science (ICT-CS) at DA-IICT. I exorcise slow queries, dropped connections and forecasts that can't beat an
           average.
         </p>
         <ul className="p-proof" aria-label="Three results">

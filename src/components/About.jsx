@@ -64,7 +64,7 @@ export default function About() {
             <h3>Education</h3>
             <ul className="edu">
               <li>
-                <b>DA-IICT, B.Tech ICT</b>, Minor in Computational Science. CPI 8.42, 2024 to now.
+                <b>DA-IICT, B.Tech ICT</b>, Minor in Computational Science (ICT-CS). CPI 8.42, 2024 to now.
               </li>
               <li>
                 <b>Cosmos Castle International School</b>, Class 12 (CBSE), 95.5%, 2024.

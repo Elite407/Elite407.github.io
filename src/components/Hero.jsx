@@ -88,7 +88,7 @@ export default function Hero({ theme, reduced, toast }) {
           <div className={`intro${stage >= 1 ? ' is-on' : ''}`}>
             <p className="intro-lead">I like building things that have to keep running, and figuring out why they break.</p>
             <p className="intro-sub">
-              Third-year ICT student at DA-IICT, Gandhinagar. Away from the keyboard you'll find me on a badminton court,
+              Third-year ICT student with a minor in Computational Science (ICT-CS) at DA-IICT, Gandhinagar. Away from the keyboard you'll find me on a badminton court,
               in the pool, watching cricket, or looking up at the night sky.
             </p>
 
