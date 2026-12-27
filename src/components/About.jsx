@@ -161,7 +161,7 @@ export default function About() {
             <dd>National stage</dd>
           </div>
         </dl>
-        <Note className="note-cf" arrow="up">
+        <Note className="note-cf" arrow="down-left">
           this one is pulled live from the Codeforces API
         </Note>
         </div>
