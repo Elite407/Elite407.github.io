@@ -130,6 +130,27 @@ export default function App() {
     [open]
   );
 
+  // Case studies open as ink spreading from where you clicked (or from the focused row, by keyboard).
+  useEffect(() => {
+    const root = document.documentElement;
+    const setInk = (x, y) => {
+      root.style.setProperty('--ink-x', `${Math.round(x)}px`);
+      root.style.setProperty('--ink-y', `${Math.round(y)}px`);
+    };
+    const onPointer = e => setInk(e.clientX, e.clientY);
+    const onKey = e => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const r = document.activeElement?.getBoundingClientRect?.();
+      if (r && r.width) setInk(r.left + r.width / 2, r.top + r.height / 2);
+    };
+    document.addEventListener('pointerdown', onPointer, { passive: true });
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onPointer);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, []);
+
   // Command palette (Ctrl/Cmd+K or "/") and the live profiler.
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [profilerOpen, setProfilerOpen] = useState(false);

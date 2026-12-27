@@ -3,6 +3,8 @@ import SpotlightCard from '../reactbits/SpotlightCard.jsx';
 import RaceConsole, { useRace } from './Race.jsx';
 import Note from './Note.jsx';
 import Proof from './Proof.jsx';
+import Stamp from './Stamp.jsx';
+import { useFinePointer } from '../hooks.js';
 import Figs from './Figs.jsx';
 import { PROJECTS, ORDER } from '../data/projects.js';
 
@@ -19,6 +21,22 @@ const ROW_STACK = {
 export default function Work({ theme, reduced }) {
   const projects = ORDER.map(slug => PROJECTS.find(p => p.slug === slug));
   const race = useRace(projects.length);
+  const fine = useFinePointer();
+  const tilt = fine && !reduced;
+
+  // Rows lean a few degrees toward the cursor, like a card lifted off the page.
+  const onTilt = e => {
+    const row = e.currentTarget;
+    const r = row.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    row.style.setProperty('--ry', `${(x * 4).toFixed(2)}deg`);
+    row.style.setProperty('--rx', `${(-y * 6).toFixed(2)}deg`);
+  };
+  const onTiltEnd = e => {
+    e.currentTarget.style.setProperty('--ry', '0deg');
+    e.currentTarget.style.setProperty('--rx', '0deg');
+  };
   const { run } = race;
 
   // The hero link and the command palette start a run with a 'race' event.
@@ -64,8 +82,16 @@ export default function Work({ theme, reduced }) {
           <ul className="ledger" aria-busy={race.running}>
             {projects.map((p, i) => (
               <li key={p.slug} className={i >= race.loaded ? 'is-pending' : race.mode ? 'is-arrived' : undefined}>
-                <a className="row" href={`#work/${p.slug}`} data-slug={p.slug} style={{ '--c': p.color }}>
+                <a
+                  className={`row${tilt ? ' can-tilt' : ''}`}
+                  href={`#work/${p.slug}`}
+                  data-slug={p.slug}
+                  style={{ '--c': p.color }}
+                  onPointerMove={tilt ? onTilt : undefined}
+                  onPointerLeave={tilt ? onTiltEnd : undefined}
+                >
                   <span className="row-main">
+                    <Stamp name={p.slug} className="row-stamp" />
                     <span className="row-title">{p.title.replace(/:.*$/, '')}</span>
                     <span className="row-line">{p.line}</span>
                     <span className="row-stack">{ROW_STACK[p.slug]}</span>

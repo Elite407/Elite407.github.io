@@ -2483,3 +2483,221 @@ kbd {
     text-align: left;
   }
 }
+
+/* =========================================================
+   Professional mode: case studies spread like ink from the click
+   ========================================================= */
+@property --ink-r {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+:root:not([data-mode='creative']) .sheet {
+  --ink-r: 0px;
+  -webkit-mask-image: radial-gradient(circle at var(--ink-x, 50%) var(--ink-y, 50%), #000 var(--ink-r), transparent calc(var(--ink-r) + 70px));
+  mask-image: radial-gradient(circle at var(--ink-x, 50%) var(--ink-y, 50%), #000 var(--ink-r), transparent calc(var(--ink-r) + 70px));
+  transition: --ink-r 0.7s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s 0.7s;
+}
+:root:not([data-mode='creative']) .sheet.is-open {
+  --ink-r: 150vmax;
+  transition: --ink-r 0.85s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s;
+}
+
+/* =========================================================
+   Professional mode: project stamps and a gentle 3D tilt
+   ========================================================= */
+.row-main {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  column-gap: 1rem;
+  row-gap: 0.3rem;
+  align-items: start;
+}
+.row-main > :not(.row-stamp) {
+  grid-column: 2;
+}
+.row-stamp {
+  grid-row: 1 / span 3;
+  width: 58px;
+  height: 58px;
+  color: var(--note);
+  overflow: visible;
+  transition: transform 0.5s var(--ease);
+}
+.stamp path {
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.6s var(--ease) calc(var(--j) * 0.1s);
+}
+.stamp .stamp-loop {
+  stroke-width: 1.6;
+}
+.stamp.is-drawn path {
+  stroke-dashoffset: 0;
+}
+.row:hover .row-stamp {
+  transform: rotate(-10deg) scale(1.06);
+}
+.row.can-tilt {
+  --rx: 0deg;
+  --ry: 0deg;
+  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.row.can-tilt:hover {
+  z-index: 2;
+  box-shadow: 0 22px 44px -30px rgb(20 33 61 / 0.55);
+  transition: transform 0.12s linear, box-shadow 0.35s var(--ease);
+}
+@media (max-width: 560px) {
+  .row-main {
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 0.75rem;
+  }
+  .row-stamp {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* =========================================================
+   Professional mode: How I work as a pinned scroll story
+   ========================================================= */
+.approach-story {
+  padding: 0;
+}
+.story-track {
+  position: relative;
+  height: calc(100vh + var(--steps) * 75vh);
+}
+.story-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+}
+.story-inner {
+  width: 100%;
+}
+.story-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+.story-rail {
+  --p: 0;
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 56px;
+  display: grid;
+  gap: 1.6rem;
+}
+.story-rail::before,
+.story-rail::after {
+  content: '';
+  position: absolute;
+  left: 17px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  border-radius: 2px;
+}
+.story-rail::before {
+  background: var(--rule);
+}
+.story-rail::after {
+  background: var(--ink);
+  transform-origin: top;
+  transform: scaleY(var(--p));
+}
+.story-rail li {
+  position: relative;
+}
+.story-rail .step-n {
+  left: -56px;
+}
+.story-rail li.is-active .step-n,
+.story-rail li.is-done .step-n {
+  background: var(--hl);
+  border-color: var(--hl);
+  color: var(--on-hl);
+}
+.story-rail li.is-active .step-n {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--hl) 30%, transparent);
+}
+.story-rail h3 {
+  font-size: clamp(1.25rem, 1rem + 0.9vw, 1.6rem);
+  color: var(--pencil);
+  transition: color 0.3s;
+}
+.story-rail li.is-active h3,
+.story-rail li.is-done h3 {
+  color: var(--ink);
+}
+.story-body {
+  margin-top: 0.5rem;
+  max-width: 52ch;
+  color: var(--pencil);
+  animation: story-in 0.45s var(--ease);
+}
+@keyframes story-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.story-example {
+  margin: 0;
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  background: var(--raised);
+  box-shadow: 0 30px 60px -44px rgb(20 33 61 / 0.5);
+}
+.story-example figcaption {
+  font-family: var(--f-hand);
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: var(--note);
+  margin-bottom: 0.6rem;
+}
+.story-line {
+  margin: 0;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--rule);
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(1.1rem, 0.9rem + 0.7vw, 1.4rem);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.story-line:first-of-type {
+  border-top: 0;
+}
+.story-tag {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--f-body);
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--pencil);
+}
+.story-line .w {
+  opacity: 0.12;
+  filter: blur(3px);
+  transition: opacity 0.35s var(--ease), filter 0.35s var(--ease);
+}
+.story-line .w.is-in {
+  opacity: 1;
+  filter: none;
+}
