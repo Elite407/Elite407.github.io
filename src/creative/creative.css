@@ -638,11 +638,15 @@
   --dive: 0;
   position: relative;
 }
-.creative > .p-topbar,
 .creative > main,
 .creative > .footer {
   position: relative;
   z-index: 1;
+}
+/* Above main: the intro's galaxy reaches up behind the bar and would otherwise take its clicks. */
+.creative > .p-topbar {
+  position: sticky;
+  z-index: 40;
 }
 /* One fixed canvas behind the whole page; the medallion moves inside it as you scroll. */
 .c-domain3d {
